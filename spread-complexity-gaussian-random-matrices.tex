@@ -1,0 +1,947 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{graphicx,pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{array,longtable,enumitem}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Spread complexity of Gaussian random matrices at times of order the dimension},
+  pdfauthor={Yitzchak Shmalo}}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip14\p@\relax\normalfont\large
+  \uppercasenonmath\@title\@title\end{center}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.5\linespacing\@plus.7\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
+
+\newtheoremstyle{plainsc}{\medskipamount}{\medskipamount}{\itshape}{}{\scshape}{.}{.5em}{}
+\theoremstyle{plainsc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+
+\title{Spread complexity of Gaussian random matrices at times of order the dimension}
+\author{Yitzchak Shmalo}
+\thanks{E-mail: yitzchak.shmalo@gmail.com.}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\begin{document}
+
+\begin{abstract}
+For a Gaussian $\beta$-ensemble of dimension $N$ and a starting vector whose spectral weights are independent of the eigenvalues and either equal or independent gamma variables, we show that the mean Lanczos index at time $Ns$, divided by $N$, converges in probability and in mean, locally uniformly in $s$, to a deterministic curve $C(s)$, which is given by a formula in terms of band-limited projections on the $\mathrm{Sine}_\beta$ process. The curve starts linearly with slope $16/(3\pi)$, has a limit $L$ at large times, and attains a maximum strictly above $L$. For the orthogonal and unitary ensembles with a Haar distributed starting vector the curve is described by birth and death walks, and it has exactly one peak: it increases strictly up to a time $s_*$ and decreases strictly afterwards.
+\end{abstract}
+
+\maketitle
+\markboth{SPREAD COMPLEXITY OF GAUSSIAN RANDOM MATRICES}{SPREAD COMPLEXITY OF GAUSSIAN RANDOM MATRICES}
+
+\section{Introduction}\label{sec:intro}
+
+Let $H_N$\phantomsection\label{d:H} be drawn from the Gaussian $\beta$-ensemble of dimension $N$, normalised so that the joint density of its eigenvalues $\lambda_1,\dots,\lambda_N$ is proportional to
+\begin{equation}\label{eq:ensemble}
+\ee^{-\beta N\sum_i\lambda_i^2/4}\prod_{i<j}|\lambda_i-\lambda_j|^\beta ,\qquad \beta>0 .
+\end{equation}
+Let $m_1,\dots,m_N$\phantomsection\label{d:m} be marks independent of the spectrum, either all equal to one, or independent with the gamma law of shape and rate $\alpha>0$, and let the starting vector $u_0$\phantomsection\label{d:u} have coordinates $\sqrt{m_i/\sum_jm_j}$ in an eigenbasis of $H_N$ (additional phases do not change what follows). Let $u_0,u_1,\dots,u_{N-1}$ be the orthonormal basis obtained from $u_0,H_Nu_0,H_N^2u_0,\dots$, and define the spread complexity \cite{BCMW}
+\begin{equation}\label{eq:K}
+K_N(t)=\sum_{j=0}^{N-1}j\,\bigl|\langle u_j,\ee^{-itH_N}u_0\rangle\bigr|^2 .
+\end{equation}
+Equal marks give the uniform state. Gamma marks with $\alpha=\beta/2$ and $\beta=1,2$ describe the GOE and GUE with a starting vector distributed by Haar measure on the real, respectively complex, sphere, independently of $H_N$; this is called a Haar start below.
+
+Put
+\begin{equation}\label{eq:a}
+a=a(E)=\sqrt{1-E^2/4},\qquad |E|\le2,\qquad c=1/\pi .
+\end{equation}
+
+\begin{theorem}\label{thm:limit}
+There is an even function $h\colon\R\to\R$, depending on $\beta$ and on the law of the marks, $4$-Lipschitz with $h(0)=0$, such that, with
+\begin{equation}\label{eq:C}
+C(s)=\frac1\pi\int_{-2}^{2}a^3h(s/a)\,dE ,
+\end{equation}
+$K_N(Ns)/N$ converges to $C(s)$, in probability and in mean, locally uniformly in $s\in\R$. The function $C$ is continuously differentiable on $(0,\infty)$.
+\end{theorem}
+
+The function $h$ is given in \eqref{eq:h} in terms of projections attached to the $\mathrm{Sine}_\beta$ process of intensity $1/\pi$.
+
+\begin{theorem}\label{thm:shape}
+In the setting of Theorem \ref{thm:limit} the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $C(s)=\frac{16}{3\pi}|s|+o(|s|)$ as $s\to0$, and $C'(s)\to16/(3\pi)$ as $s\downarrow0$.
+\item The limit $L=\lim_{s\to\infty}C(s)$ exists, $C'(s)\to0$, and $L$ is the limit in probability of the infinite-time averages $\lim_{T\to\infty}T^{-1}\int_0^TK_N(t)\,dt/N$. For equal marks $L=1/2$; for gamma marks $0<L<1/2$.
+\item $C$ attains its maximum at a finite positive time, the maximum is strictly larger than $L$, and $C'<0$ on an open interval to the right of the last maximiser.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:peak}
+Let $\beta\in\{1,2\}$ and let the start be a Haar start. There is $s_*>0$ with
+\[
+C'>0\ \text{on }(0,s_*),\qquad C'<0\ \text{on }(s_*,\infty),\qquad C''(s_*)<0 .
+\]
+For the GUE, $0.71<s_*<0.76$ and $0.40337098<L<0.40337102$. For the GOE, $0.68<s_*<0.75$ and $0.34111682<L<0.34111695$.
+\end{theorem}
+
+The whole curve is described by one birth and death walk for the GUE (Proposition \ref{prop:gue}) and by two for the GOE (Proposition \ref{prop:goe}). The proof of the single peak for the GOE, and the bounds on $s_*$, use polynomial inequalities with rational coefficients and finite sums in integer arithmetic, which are checked by computer (Sections \ref{sec:goepeak} and \ref{sec:encl}).
+
+%FIGURE-BEGIN
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.93\textwidth,height=0.52\textwidth,xmin=0,xmax=6,ymin=0,ymax=0.52,
+xlabel={$s$},ylabel={$K_N(Ns)/N$},legend pos=south east,legend columns=2,
+legend style={font=\small},tick label style={font=\small},ytick={0,0.1,0.2,0.3,0.4,0.5}]
+\addplot[blue,thick,smooth] coordinates {
+(0,0.00000) (0.1,0.15048) (0.2,0.26573) (0.3,0.35043) (0.4,0.40926)
+(0.5,0.44686) (0.6,0.46769) (0.7,0.47600) (0.8,0.47574) (0.9,0.47041)
+(1,0.46290) (1.1,0.45496) (1.2,0.44709) (1.3,0.43953) (1.4,0.43248)
+(1.5,0.42610) (1.6,0.42052) (1.7,0.41582) (1.8,0.41206) (1.9,0.40925)
+(2,0.40733) (2.1,0.40611) (2.2,0.40534) (2.3,0.40483) (2.4,0.40448)
+(2.5,0.40424) (2.6,0.40406) (2.7,0.40392) (2.8,0.40382) (2.9,0.40373)
+(3,0.40367) (3.1,0.40361) (3.2,0.40357) (3.3,0.40353) (3.4,0.40350)
+(3.5,0.40348) (3.6,0.40346) (3.7,0.40344) (3.8,0.40342) (3.9,0.40341)
+(4,0.40340) (4.1,0.40339) (4.2,0.40338) (4.3,0.40337) (4.4,0.40337)
+(4.5,0.40336) (4.6,0.40336) (4.7,0.40335) (4.8,0.40335) (4.9,0.40335)
+(5,0.40334) (5.1,0.40334) (5.2,0.40334) (5.3,0.40334) (5.4,0.40334)
+(5.5,0.40333) (5.6,0.40333) (5.7,0.40333) (5.8,0.40333) (5.9,0.40333)
+(6,0.40333)
+};
+\addlegendentry{GUE limit}
+\addplot[red,thick,smooth] coordinates {
+(0,0.00000) (0.1,0.14218) (0.2,0.23884) (0.3,0.30151) (0.4,0.33971)
+(0.5,0.36094) (0.6,0.37098) (0.7,0.37424) (0.8,0.37379) (0.9,0.37164)
+(1,0.36895) (1.1,0.36618) (1.2,0.36353) (1.3,0.36107) (1.4,0.35883)
+(1.5,0.35683) (1.6,0.35505) (1.7,0.35350) (1.8,0.35216) (1.9,0.35101)
+(2,0.35001) (2.1,0.34916) (2.2,0.34842) (2.3,0.34778) (2.4,0.34721)
+(2.5,0.34672) (2.6,0.34628) (2.7,0.34590) (2.8,0.34555) (2.9,0.34524)
+(3,0.34496) (3.1,0.34471) (3.2,0.34448) (3.3,0.34428) (3.4,0.34409)
+(3.5,0.34392) (3.6,0.34376) (3.7,0.34362) (3.8,0.34348) (3.9,0.34336)
+(4,0.34324) (4.1,0.34314) (4.2,0.34304) (4.3,0.34295) (4.4,0.34286)
+(4.5,0.34279) (4.6,0.34271) (4.7,0.34264) (4.8,0.34258) (4.9,0.34252)
+(5,0.34247) (5.1,0.34241) (5.2,0.34236) (5.3,0.34232) (5.4,0.34227)
+(5.5,0.34223) (5.6,0.34219) (5.7,0.34215) (5.8,0.34211) (5.9,0.34208)
+(6,0.34205)
+};
+\addlegendentry{GOE limit}
+\addplot[blue,only marks,mark=o,mark size=1.6pt] coordinates {
+(0,0.00000) (0.1,0.14959) (0.2,0.26484) (0.3,0.34944) (0.4,0.40830)
+(0.5,0.44586) (0.6,0.46672) (0.7,0.47495) (0.8,0.47480) (0.9,0.46958)
+(1,0.46196) (1.1,0.45401) (1.2,0.44614) (1.3,0.43867) (1.4,0.43187)
+(1.5,0.42574) (1.6,0.42010) (1.7,0.41545) (1.8,0.41161) (1.9,0.40867)
+(2,0.40685) (2.1,0.40529) (2.2,0.40422) (2.3,0.40345) (2.4,0.40315)
+(2.5,0.40311) (2.6,0.40335) (2.7,0.40358) (2.8,0.40353) (2.9,0.40333)
+(3,0.40304) (3.1,0.40283) (3.2,0.40261) (3.3,0.40234) (3.4,0.40241)
+(3.5,0.40258) (3.6,0.40263) (3.7,0.40261) (3.8,0.40286) (3.9,0.40300)
+(4,0.40328) (4.1,0.40322) (4.2,0.40310) (4.3,0.40302) (4.4,0.40282)
+(4.5,0.40259) (4.6,0.40244) (4.7,0.40255) (4.8,0.40258) (4.9,0.40277)
+(5,0.40294) (5.1,0.40296) (5.2,0.40290) (5.3,0.40276) (5.4,0.40268)
+(5.5,0.40272) (5.6,0.40269) (5.7,0.40259) (5.8,0.40249) (5.9,0.40232)
+(6,0.40240)
+};
+\addlegendentry{GUE, $N=1000$}
+\addplot[red,only marks,mark=o,mark size=1.6pt] coordinates {
+(0,0.00000) (0.1,0.14131) (0.2,0.23762) (0.3,0.30051) (0.4,0.33915)
+(0.5,0.36045) (0.6,0.37019) (0.7,0.37349) (0.8,0.37276) (0.9,0.37043)
+(1,0.36764) (1.1,0.36504) (1.2,0.36268) (1.3,0.36053) (1.4,0.35796)
+(1.5,0.35566) (1.6,0.35385) (1.7,0.35223) (1.8,0.35080) (1.9,0.34956)
+(2,0.34867) (2.1,0.34794) (2.2,0.34732) (2.3,0.34684) (2.4,0.34638)
+(2.5,0.34578) (2.6,0.34542) (2.7,0.34525) (2.8,0.34506) (2.9,0.34456)
+(3,0.34415) (3.1,0.34400) (3.2,0.34378) (3.3,0.34332) (3.4,0.34301)
+(3.5,0.34288) (3.6,0.34281) (3.7,0.34266) (3.8,0.34281) (3.9,0.34280)
+(4,0.34286) (4.1,0.34236) (4.2,0.34221) (4.3,0.34182) (4.4,0.34139)
+(4.5,0.34125) (4.6,0.34112) (4.7,0.34090) (4.8,0.34070) (4.9,0.34078)
+(5,0.34085) (5.1,0.34089) (5.2,0.34119) (5.3,0.34102) (5.4,0.34120)
+(5.5,0.34132) (5.6,0.34120) (5.7,0.34101) (5.8,0.34090) (5.9,0.34064)
+(6,0.34046)
+};
+\addlegendentry{GOE, $N=1000$}
+\addplot[blue!60,only marks,mark=x,mark size=1.8pt] coordinates {
+(0,0.00000) (0.1,0.14125) (0.2,0.25717) (0.3,0.34252) (0.4,0.40198)
+(0.5,0.44026) (0.6,0.46142) (0.7,0.47000) (0.8,0.46984) (0.9,0.46468)
+(1,0.45682) (1.1,0.44836) (1.2,0.44016) (1.3,0.43219) (1.4,0.42478)
+(1.5,0.41835) (1.6,0.41275) (1.7,0.40806) (1.8,0.40426) (1.9,0.40160)
+(2,0.40014) (2.1,0.39984) (2.2,0.39930) (2.3,0.39888) (2.4,0.39813)
+(2.5,0.39752) (2.6,0.39720) (2.7,0.39689) (2.8,0.39677) (2.9,0.39679)
+(3,0.39685) (3.1,0.39652) (3.2,0.39656) (3.3,0.39700) (3.4,0.39707)
+(3.5,0.39678) (3.6,0.39645) (3.7,0.39617) (3.8,0.39576) (3.9,0.39583)
+(4,0.39595) (4.1,0.39607) (4.2,0.39581) (4.3,0.39621) (4.4,0.39676)
+(4.5,0.39703) (4.6,0.39747) (4.7,0.39767) (4.8,0.39760) (4.9,0.39743)
+(5,0.39751) (5.1,0.39742) (5.2,0.39757) (5.3,0.39707) (5.4,0.39663)
+(5.5,0.39636) (5.6,0.39635) (5.7,0.39642) (5.8,0.39638) (5.9,0.39603)
+(6,0.39581)
+};
+\addlegendentry{GUE, $N=100$}
+\addplot[red!60,only marks,mark=x,mark size=1.8pt] coordinates {
+(0,0.00000) (0.1,0.13276) (0.2,0.22909) (0.3,0.29176) (0.4,0.32993)
+(0.5,0.35085) (0.6,0.36099) (0.7,0.36422) (0.8,0.36389) (0.9,0.36198)
+(1,0.35953) (1.1,0.35651) (1.2,0.35364) (1.3,0.35120) (1.4,0.34914)
+(1.5,0.34736) (1.6,0.34565) (1.7,0.34452) (1.8,0.34323) (1.9,0.34188)
+(2,0.34107) (2.1,0.34003) (2.2,0.33963) (2.3,0.33900) (2.4,0.33881)
+(2.5,0.33832) (2.6,0.33764) (2.7,0.33725) (2.8,0.33698) (2.9,0.33642)
+(3,0.33621) (3.1,0.33612) (3.2,0.33546) (3.3,0.33506) (3.4,0.33454)
+(3.5,0.33404) (3.6,0.33405) (3.7,0.33383) (3.8,0.33343) (3.9,0.33308)
+(4,0.33325) (4.1,0.33365) (4.2,0.33411) (4.3,0.33368) (4.4,0.33310)
+(4.5,0.33263) (4.6,0.33273) (4.7,0.33273) (4.8,0.33285) (4.9,0.33364)
+(5,0.33402) (5.1,0.33417) (5.2,0.33390) (5.3,0.33374) (5.4,0.33313)
+(5.5,0.33306) (5.6,0.33323) (5.7,0.33311) (5.8,0.33294) (5.9,0.33261)
+(6,0.33259)
+};
+\addlegendentry{GOE, $N=100$}
+\addplot[blue,dashed,forget plot] coordinates {(0,0.40337100) (6,0.40337100)};
+\addplot[red,dashed,forget plot] coordinates {(0,0.34111688) (6,0.34111688)};
+\end{axis}
+\end{tikzpicture}
+\medskip
+
+\begin{tikzpicture}
+\begin{axis}[width=0.93\textwidth,height=0.34\textwidth,xmin=0,xmax=6,
+xlabel={$s$},ylabel={difference},scaled y ticks=false,
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+legend columns=4,legend style={at={(0.5,-0.3)},anchor=north,font=\small},tick label style={font=\small}]
+\addplot[blue!60,mark=x,mark size=1.8pt] coordinates {
+(0,0.00000) (0.1,-0.00923) (0.2,-0.00856) (0.3,-0.00791) (0.4,-0.00728)
+(0.5,-0.00660) (0.6,-0.00627) (0.7,-0.00600) (0.8,-0.00590) (0.9,-0.00573)
+(1,-0.00608) (1.1,-0.00660) (1.2,-0.00693) (1.3,-0.00734) (1.4,-0.00770)
+(1.5,-0.00775) (1.6,-0.00777) (1.7,-0.00776) (1.8,-0.00780) (1.9,-0.00765)
+(2,-0.00719) (2.1,-0.00627) (2.2,-0.00604) (2.3,-0.00595) (2.4,-0.00635)
+(2.5,-0.00672) (2.6,-0.00686) (2.7,-0.00703) (2.8,-0.00705) (2.9,-0.00694)
+(3,-0.00682) (3.1,-0.00709) (3.2,-0.00701) (3.3,-0.00653) (3.4,-0.00643)
+(3.5,-0.00670) (3.6,-0.00701) (3.7,-0.00727) (3.8,-0.00766) (3.9,-0.00758)
+(4,-0.00745) (4.1,-0.00732) (4.2,-0.00757) (4.3,-0.00716) (4.4,-0.00661)
+(4.5,-0.00633) (4.6,-0.00589) (4.7,-0.00568) (4.8,-0.00575) (4.9,-0.00592)
+(5,-0.00583) (5.1,-0.00592) (5.2,-0.00577) (5.3,-0.00627) (5.4,-0.00671)
+(5.5,-0.00697) (5.6,-0.00698) (5.7,-0.00691) (5.8,-0.00695) (5.9,-0.00730)
+(6,-0.00752)
+};
+\addlegendentry{GUE, $N=100$}
+\addplot[blue,mark=o,mark size=1.2pt] coordinates {
+(0,0.00000) (0.1,-0.00089) (0.2,-0.00089) (0.3,-0.00099) (0.4,-0.00096)
+(0.5,-0.00100) (0.6,-0.00097) (0.7,-0.00105) (0.8,-0.00094) (0.9,-0.00083)
+(1,-0.00094) (1.1,-0.00095) (1.2,-0.00095) (1.3,-0.00086) (1.4,-0.00061)
+(1.5,-0.00036) (1.6,-0.00042) (1.7,-0.00037) (1.8,-0.00045) (1.9,-0.00058)
+(2,-0.00048) (2.1,-0.00082) (2.2,-0.00112) (2.3,-0.00138) (2.4,-0.00133)
+(2.5,-0.00113) (2.6,-0.00071) (2.7,-0.00034) (2.8,-0.00029) (2.9,-0.00040)
+(3,-0.00063) (3.1,-0.00078) (3.2,-0.00096) (3.3,-0.00119) (3.4,-0.00109)
+(3.5,-0.00090) (3.6,-0.00083) (3.7,-0.00083) (3.8,-0.00056) (3.9,-0.00041)
+(4,-0.00012) (4.1,-0.00017) (4.2,-0.00028) (4.3,-0.00035) (4.4,-0.00055)
+(4.5,-0.00077) (4.6,-0.00092) (4.7,-0.00080) (4.8,-0.00077) (4.9,-0.00058)
+(5,-0.00040) (5.1,-0.00038) (5.2,-0.00044) (5.3,-0.00058) (5.4,-0.00066)
+(5.5,-0.00061) (5.6,-0.00064) (5.7,-0.00074) (5.8,-0.00084) (5.9,-0.00101)
+(6,-0.00093)
+};
+\addlegendentry{GUE, $N=1000$}
+\addplot[red!60,mark=x,mark size=1.8pt] coordinates {
+(0,0.00000) (0.1,-0.00942) (0.2,-0.00975) (0.3,-0.00975) (0.4,-0.00978)
+(0.5,-0.01009) (0.6,-0.00999) (0.7,-0.01002) (0.8,-0.00990) (0.9,-0.00966)
+(1,-0.00942) (1.1,-0.00967) (1.2,-0.00989) (1.3,-0.00987) (1.4,-0.00969)
+(1.5,-0.00947) (1.6,-0.00940) (1.7,-0.00898) (1.8,-0.00893) (1.9,-0.00913)
+(2,-0.00894) (2.1,-0.00913) (2.2,-0.00879) (2.3,-0.00878) (2.4,-0.00840)
+(2.5,-0.00840) (2.6,-0.00864) (2.7,-0.00865) (2.8,-0.00857) (2.9,-0.00882)
+(3,-0.00875) (3.1,-0.00859) (3.2,-0.00902) (3.3,-0.00922) (3.4,-0.00955)
+(3.5,-0.00988) (3.6,-0.00971) (3.7,-0.00979) (3.8,-0.01005) (3.9,-0.01028)
+(4,-0.00999) (4.1,-0.00949) (4.2,-0.00893) (4.3,-0.00927) (4.4,-0.00976)
+(4.5,-0.01016) (4.6,-0.00998) (4.7,-0.00991) (4.8,-0.00973) (4.9,-0.00888)
+(5,-0.00845) (5.1,-0.00824) (5.2,-0.00846) (5.3,-0.00858) (5.4,-0.00914)
+(5.5,-0.00917) (5.6,-0.00896) (5.7,-0.00904) (5.8,-0.00917) (5.9,-0.00947)
+(6,-0.00946)
+};
+\addlegendentry{GOE, $N=100$}
+\addplot[red,mark=o,mark size=1.2pt] coordinates {
+(0,0.00000) (0.1,-0.00087) (0.2,-0.00122) (0.3,-0.00100) (0.4,-0.00056)
+(0.5,-0.00049) (0.6,-0.00079) (0.7,-0.00075) (0.8,-0.00103) (0.9,-0.00121)
+(1,-0.00131) (1.1,-0.00114) (1.2,-0.00085) (1.3,-0.00054) (1.4,-0.00087)
+(1.5,-0.00117) (1.6,-0.00120) (1.7,-0.00127) (1.8,-0.00136) (1.9,-0.00145)
+(2,-0.00134) (2.1,-0.00122) (2.2,-0.00110) (2.3,-0.00094) (2.4,-0.00083)
+(2.5,-0.00094) (2.6,-0.00086) (2.7,-0.00065) (2.8,-0.00049) (2.9,-0.00068)
+(3,-0.00081) (3.1,-0.00071) (3.2,-0.00070) (3.3,-0.00096) (3.4,-0.00108)
+(3.5,-0.00104) (3.6,-0.00095) (3.7,-0.00096) (3.8,-0.00067) (3.9,-0.00056)
+(4,-0.00038) (4.1,-0.00078) (4.2,-0.00083) (4.3,-0.00113) (4.4,-0.00147)
+(4.5,-0.00154) (4.6,-0.00159) (4.7,-0.00174) (4.8,-0.00188) (4.9,-0.00174)
+(5,-0.00162) (5.1,-0.00152) (5.2,-0.00117) (5.3,-0.00130) (5.4,-0.00107)
+(5.5,-0.00091) (5.6,-0.00099) (5.7,-0.00114) (5.8,-0.00121) (5.9,-0.00144)
+(6,-0.00159)
+};
+\addlegendentry{GOE, $N=1000$}
+\end{axis}
+\end{tikzpicture}
+\caption{Haar start. Above: the limit $C(s)$ for the GUE (blue) and the GOE (red), computed from the walk formulas of Propositions \ref{prop:gue} and \ref{prop:goe} by Monte Carlo with $1.12\cdot10^7$ samples; the plateaus $L$ of Theorem \ref{thm:peak} (dashed); and means of $K_N(Ns)/N$ over $448$ matrices of dimension $1000$ (circles) and $2240$ matrices of dimension $100$ (crosses) drawn from the tridiagonal model of Section \ref{sec:speed}. The standard errors are below $2\cdot10^{-4}$ for the curves and below $10^{-3}$ for the means. Below: the differences between these means and $C(s)$.}
+\label{fig:curves}
+\end{figure}
+%FIGURE-END
+
+\subsection{Background}
+Spread complexity was introduced by Balasubramanian, Caputa, Mag\'an and Wu, who proposed that for chaotic systems it rises linearly, peaks above its saturation value and then descends to a plateau \cite{BCMW}; Krylov space methods for chaotic dynamics were developed further in \cite{EJX}, and quenches were treated in \cite{CFJKP}. For the GUE and the thermofield double state at infinite temperature, which is the uniform state, Erdmenger, Jian and Xian also gave an explicit piecewise rational approximation to $K_N(Ns)/N$ \cite[(4.19)]{EJX}, in a continuum limit which neglects the correlation between the Krylov polynomials and the spectrum and replaces the sine kernel by a box approximation; it equals $1/2$ for $s\ge3$ and does not vanish at $s=0$. Its first branch is quoted in \cite{CFJKP}. Balasubramanian, Mag\'an and Wu computed the averages and covariances of the Lanczos coefficients of random matrix ensembles with general potentials at large $N$, by a saddle point analysis checked numerically, and computed numerically the spread complexity of the thermofield double state from tridiagonal matrices with these statistics \cite{BMWtri}. In \cite{BMWlate} they find numerically that the same statistics, with a correction at the start of the chain, reproduce the spread complexity of random starting states at all times. For starting states whose weight in the energy basis is a continuous function of the energy, they also derive there, by a heuristic large $N$ argument, the plateau in terms of the mean Lanczos coefficients; they note that the derivation does not cover random starting states, for which the plateau is lower, and they study numerically how the approach to the plateau depends on $\beta$. The uniform state has a continuous weight, and $L=1/2$ in Theorem \ref{thm:shape} agrees with their formula; $L<1/2$ for gamma marks agrees with their observation. Basu, Das and Madlala \cite{BDM} write the complexity as a double sum over energy levels with a kernel built from the Lanczos polynomials. For the uniform state they propose, as a hypothesis supported by numerics, that after unfolding the spectrum this kernel is close to the one of a finite uniform lattice, and they deduce an approximate formula for the complexity in terms of the Fourier transforms of the nearest and higher neighbour spacing distributions, from which they discuss the peak and the behaviour at late times. Unfolded spectra are also studied in \cite{EH}. Theorem \ref{thm:limit} differs from these works in that it is a proof that the limit exists, with an exact formula for it; the eigenvalues keep their Gaussian scale, and at a given depth of the Krylov chain different energies contribute with different local bandwidths, which is the source of the integral over $E$ in \eqref{eq:C}.
+
+In \cite{Shm} it was shown that for the Hermite zeros spectrum and the uniform state the spread and spectral complexities agree, and the limit of $K(\tau N)/N$ was computed \cite[Theorem 2.7]{Shm}; the corresponding limit for the GUE with the uniform state was asked there. Theorem \ref{thm:limit} shows that this limit exists and gives a formula for it, which we do not know how to evaluate in closed form. The two results are compatible in the following sense: if the sine process is replaced by the lattice $\pi\mathbb Z$ with unit marks, the construction of Section \ref{sec:formula} gives $h(s)=2s-s^2$ on $[0,2]$, continued with period $2$, and then \eqref{eq:C} is exactly the limit curve of \cite[Theorem 2.7]{Shm}.
+
+Several results on random matrices are used. The tridiagonal models are those of Dumitriu and Edelman \cite{DE} and, on the circle, of Killip and Nenciu \cite{KN}, in the form given in \cite{BNR}. For $\beta=2$ and equal marks the identity $P_1=I$ of Proposition \ref{prop:trace} is equivalent to Ghosh's theorem that the exponentials with frequencies in the sine process are complete \cite[Theorem 1.1]{Gho}; the proposition gives it for every $\beta$, by a different argument. The bulk limit is due to Valk\'o and Vir\'ag \cite{VV} and the pair correlation estimates to Qu and Valk\'o \cite{QV}. Tail triviality of the $\mathrm{Sine}_\beta$ process was proved by Assiotis and Suzuki \cite{AS}. For $\beta=2$ we use the law of a discounted random walk computed by Li, Qu, Valk\'o and Vir\'ag \cite{LQVV}.
+
+\subsection{Outline}
+Section \ref{sec:formula} states the formula. Section \ref{sec:trace} proves a trace identity for the projections. Sections \ref{sec:speed}--\ref{sec:time} prove Theorem \ref{thm:limit}: a propagation estimate shows that the first $xN$ Krylov vectors contain all band-limited local vectors up to an explicit bandwidth, and the trace identity shows that they contain nothing else. Sections \ref{sec:plateau} and \ref{sec:ramp} prove Theorem \ref{thm:shape}. Sections \ref{sec:circle}--\ref{sec:gue} treat the GUE with a Haar start through the circular recurrence, and Sections \ref{sec:goe}--\ref{sec:encl} the GOE. Figure \ref{fig:curves} compares the limit curves with finite matrices, and Section \ref{sec:open} lists open problems. A table of notation is at the end.
+
+\section{The formula}\label{sec:formula}
+
+Let $\Xi$\phantomsection\label{d:Xi} be the stationary $\mathrm{Sine}_\beta$ process on $\R$ with intensity $c=1/\pi$, carrying independent marks $m_y$, $y\in\Xi$, with the law used in $u_0$. For a test function $f$ write $\hat f(s)=\int\ee^{-isy}f(y)\,dy$, and set $v_f=(\sqrt{m_y}\,f(y))_{y\in\Xi}$\phantomsection\label{d:vf}. For $0<r\le1$ let $P_r$\phantomsection\label{d:Pr} be the orthogonal projection in $\ell^2(\Xi)$ onto the closed span of the vectors $v_f$, where $f$ is a Schwartz function with $\hat f$ smooth and compactly supported in $(-r,r)$. Define
+\begin{equation}\label{eq:DB}
+D_r=\E\sum_{y\in[0,1)}m_y(P_r)_{yy},\qquad
+B_r(u)\,du=\E\sum_{y\in[0,1)}\sum_{z\ne y}\sqrt{m_ym_z}\,(P_r)_{yz}\,\delta_{z-y}(du),
+\end{equation}
+all sums running over points of $\Xi$. In \eqref{eq:q} and below, $\hat B_r$ is the Fourier transform in the Plancherel sense. Let
+\begin{equation}\label{eq:q}
+q_r(s)=1-\bigl(D_r+\hat B_r(s)\bigr)/c ,
+\end{equation}
+\begin{equation}\label{eq:h}
+h(s)=\int_0^1 2(1-r)\,q_r(s)\,dr ,
+\end{equation}
+where $h$ is understood as the continuous representative constructed in Section \ref{sec:time}. We shall see that $q_r$ measures the part of a wave of frequency $s$ that is not captured by $P_r$; in particular $0\le q_r\le1$, and $q_r(s)=0$ for $|s|<r$.
+
+We use the following facts about the unmarked two point density $p(z-y)$\phantomsection\label{d:p} of $\Xi$: it is bounded, tends to $0$ at $0$, and there are $\gamma>0$\phantomsection\label{d:gamma} and $C_\beta$ with
+\begin{equation}\label{eq:pair}
+|p(u)-c^2|\le C_\beta|u|^{-\gamma}
+\end{equation}
+\cite[Theorems 1, 2 and 4]{QV}. (The process of \cite{VV,QV} has intensity $1/(2\pi)$; we use its image under $y\mapsto y/2$. By \cite[Theorem 4]{QV} one may take any $\gamma\le\min(\beta/2,4/\beta)$, and we take $\gamma<1$.) Moreover $\Xi$ is tail trivial \cite[Theorem 1.1]{AS}, hence mixing for translations, and the marked process is mixing as well. In particular $\#(\Xi\cap[-R,R])/(2R)\to c$ almost surely.
+
+\section{A trace identity}\label{sec:trace}
+
+\begin{proposition}\label{prop:trace}
+For $0<r\le1$,
+\begin{equation}\label{eq:trace}
+\E\sum_{y\in\Xi\cap[0,1)}(P_r)_{yy}=cr ,
+\end{equation}
+and $P_1$ is the identity.
+\end{proposition}
+
+\begin{proof}
+Let first $r<1$, and let $\mathcal B_r\subset L^2(\R)$\phantomsection\label{d:Bsp} be the space of functions with Fourier transform supported in $[-r,r]$, with projection $\Pi_r$. The map $f\mapsto v_f$, defined on the test functions of Section \ref{sec:formula}, is a densely defined operator from $\mathcal B_r$ to $\ell^2(\Xi)$. Point evaluations are continuous on $\mathcal B_r$, so the operator is closable and its closure $T$\phantomsection\label{d:Top} still satisfies $(Tf)_y=\sqrt{m_y}f(y)$. The closure is injective: a function $f\in\mathcal B_r$ vanishing on $\Xi$ is zero. Indeed, suppose $f\ne0$, and translate so that $f(0)\ne0$. Since $|f(z)|\le C\ee^{r|\operatorname{Im}z|}$, Jensen's formula gives $\int_0^Rn(t)\,dt/t\le 2rR/\pi+O(1)$, where $n(t)$ is the number of zeros of $f$ in the disc of radius $t$; but $n(t)\ge\#(\Xi\cap[-t,t])=2ct+o(t)$, so the left side is at least $2cR+o(R)$. This is impossible since $2r/\pi<2c$.
+
+By the polar decomposition $T=U|T|$, $U$\phantomsection\label{d:Uop} is an isometry of $\mathcal B_r$ onto the closure of the range of $T$, which is the range of $P_r$. It depends measurably on the marked configuration and commutes with translations. Extend $U$ by zero on the orthogonal complement of $\mathcal B_r$, so that $U^*U=\Pi_r$ and $UU^*=P_r$. The functions $U^*e_y$ satisfy $\|U^*e_y\|^2=(P_r)_{yy}$. For integers $i,j$ let
+\[
+M(i,j)=\E\sum_{y\in\Xi\cap[i,i+1)}\int_j^{j+1}|U^*e_y(u)|^2\,du .\phantomsection\label{d:Mij}
+\]
+By stationarity $M(i,j)=M(i-j,0)$, hence $\sum_jM(0,j)=\sum_iM(i,0)$. The left side equals $\E\sum_{y\in[0,1)}(P_r)_{yy}$. The right side is $\E\sum_{y\in\Xi}\int_0^1|U^*e_y|^2$, which is the expectation of the squared Hilbert--Schmidt norm of $U$ restricted to $L^2(0,1)$, that is, of $\operatorname{tr}(\ind_{[0,1)}U^*U\ind_{[0,1)})$. This is the trace of $\ind_{[0,1)}\Pi_r\ind_{[0,1)}$, which equals $r/\pi=cr$ because $\Pi_r$ has kernel $\sin(r(u-w))/(\pi(u-w))$. This proves \eqref{eq:trace}. The projections $P_r$ increase with $r$, and the left side of \eqref{eq:trace} is at most $c$. Hence for $r=1$ it equals $c$, so every diagonal entry of $P_1$ equals one.
+\end{proof}
+
+The identity $P_1=I$ also says that no function $f\ne0$ in $\mathcal B_1$ vanishes on $\Xi$, that is, that the exponentials $u\mapsto\ee^{iyu}$, $y\in\Xi$, are complete in $L^2(-1,1)$; for $\beta=2$ this is Ghosh's theorem \cite[Theorem 1.1]{Gho}, after a change of scale. To see this let $T_1$\phantomsection\label{d:Tone} be the operator $f\mapsto(\sqrt{m_y}f(y))_{y\in\Xi}$ on all $f\in\mathcal B_1$ for which the right side is square summable. It is closed, its range is dense since $P_1=I$, and its polar part $U$ satisfies $UU^*=I$ and $U^*U=\Pi_1-Q$, where $Q$ is the projection on the functions of $\mathcal B_1$ vanishing on $\Xi$. The computation with $M(i,j)$ above now gives $c=c-\E\operatorname{tr}(\ind_{[0,1)}Q\ind_{[0,1)})$. Hence $Q\ind_{[0,1)}=0$ almost surely, and by stationarity $Q=0$. Conversely, if only $f=0$ vanishes on $\Xi$, the closure $T$ of the operator on test functions is injective also for $r=1$, and the same computation gives $P_1=I$.
+
+\section{A propagation estimate}\label{sec:speed}
+
+By \cite[Theorem 2.12]{DE}, after multiplication by $\sqrt{2/(\beta N)}$, the eigenvalues with density \eqref{eq:ensemble} are those of a Jacobi matrix $J$\phantomsection\label{d:J}, with basis vectors $e_0,\dots,e_{N-1}$, whose entries are independent: the diagonal entries are centred Gaussians of variance $2/(\beta N)$, and the entry between $e_j$ and $e_{j+1}$ is distributed as $\chi_{\beta(N-1-j)}/\sqrt{\beta N}$. The squared first coordinates $p_i$\phantomsection\label{d:pi} of its eigenvectors are independent of the eigenvalues and are distributed as normalised gamma variables of shape $\beta/2$. Uniformly in $j$ the diagonal entries are $o(1)$ and the off diagonal entries are $\sqrt{1-j/N}+o(1)$, in probability. Let $X=\operatorname{diag}(j/N)$\phantomsection\label{d:X} and $V=iN[J,X]$. Writing the off diagonal part of $J$ as $S+S^*$\phantomsection\label{d:Sup} with $S$ upper triangular, $V=i(S-S^*)$ and $(S+S^*)^2+(i(S-S^*))^2=2(SS^*+S^*S)$ is diagonal. Hence
+\begin{equation}\label{eq:speed}
+V^2+J^2\le4(1-X)+o(1) .
+\end{equation}
+
+\begin{lemma}\label{lem:speed}
+Let $0<x<1$, $|E|<2$, and
+\begin{equation}\label{eq:T}
+T=a-\sqrt{(a^2-x)_+} .
+\end{equation}
+For every $0<b<T$, every $M$, and every smooth $F$ supported in a sufficiently small neighbourhood of $E$,
+\[
+\sup_{|s|\le b}\bigl\|\ind_{X\ge x}\,\ee^{-iNsJ}F(J)e_0\bigr\|=O(N^{-M})
+\]
+on any sequence of matrices along which the entries have the limits above.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth nondecreasing $d$\phantomsection\label{d:dfun} with $d(0)=0$, with $d'$ supported inside $(0,\min(x,a^2))$, $d'(u)\le\frac12(a^2-u)^{-1/2}$, and $d(x)>b$; this is possible because $\int_0^{\min(x,a^2)}\frac12(a^2-u)^{-1/2}du=T$. Fix a large constant $k$ and let $W=N^{kd(X)}$\phantomsection\label{d:Wt}. For every smooth compactly supported $G$ we have $WG(J)W^{-1}=G(J)+o(1)$ in operator norm: the entries of $G(J)$ at distance $l$ from the diagonal are $O_A((1+l)^{-A})$ for every $A$ (approximate $G$ by polynomials of degree below $l$), while the ratio of the weights at distance $l$ is $1+O(l\log N/N)$ for $l\le\sqrt N$ and at most a fixed power of $N$ in general.
+
+Let $w(s)=W\ee^{-iNsJ}F(J)e_0$, let $\operatorname{supp}F\subset\{G=1\}$ with $0\le G\le1$ and $\operatorname{supp}G\subset[E-\eta,E+\eta]$. Then $w=G(J)w+o(\|w\|)$ and so $\|(J-E)w\|\le(\eta+o(1))\|w\|$. Differentiating, and using that the Hermitian part of $-iNWJW^{-1}$ is $\frac{k\log N}2(Vd'(X)+d'(X)V)+o(\log N)$,
+\[
+\tfrac{d}{ds}\|w\|^2=2k\log N\,\operatorname{Re}\langle w,Vd'(X)w\rangle+o(\log N)\|w\|^2 .
+\]
+Since $\|[J,d'(X)]\|=O(1/N)$, \eqref{eq:speed} gives $\|Vd'w\|^2\le\langle w,d'^2(4(1-X)-E^2)w\rangle+(O(\eta)+o(1))\|w\|^2\le(1+O(\eta)+o(1))\|w\|^2$, because $4(1-u)-E^2=4(a^2-u)$. Since $We_0=e_0$, $\|w(0)\|=O(1)$. Hence $\|w(s)\|=O(N^{k|s|(1+O(\eta)+o(1))})$, and on $\{X\ge x\}$ the weight is at least $N^{kd(x)}$. Take $\eta$ small and then $k$ large.
+\end{proof}
+
+Let $P_{N,x}$\phantomsection\label{d:PNx} be the orthogonal projection, in the eigenbasis of $H_N$, onto the vectors $(\sqrt{m_i}\,g(\lambda_i))_i$ with $g$ a polynomial of degree less than $\lceil Nx\rceil$; it is the projection on $u_0,\dots,u_{\lceil Nx\rceil-1}$. For $|E|<2$ put $y_i=aN(\lambda_i-E)$\phantomsection\label{d:yi}.
+
+\begin{lemma}\label{lem:incl}
+Let $r=T/a$. For every test function $f$ of bandwidth strictly less than $r$,
+\[
+\bigl\|(I-P_{N,x})(\sqrt{m_i}f(y_i))_i\bigr\|\to0\quad\text{in probability},
+\]
+uniformly for $E$ in compact subsets of $(-2,2)$ with $r$ above a fixed number larger than the bandwidth.
+\end{lemma}
+
+\begin{proof}
+Work first with the weights $p_i$, that is, with $J$ and $e_0$. A cutoff $F$ equal to one near $E$ may be inserted at a cost smaller than any power of $N$, since $f$ is a Schwartz function. Fourier inversion writes $f(aN(J-E))$ as a superposition of the evolutions $\ee^{-iNsJ}$ with $|s|$ at most $a$ times the bandwidth, which is less than $T$. By Lemma \ref{lem:speed}, $f(aN(J-E))F(J)e_0$ is within $O(N^{-M})$ of $\ind_{X<x}$ applied to it, and by the three term recurrence the range of $\ind_{X<x}$ consists of the vectors $g(J)e_0$ with $\deg g<\lceil Nx\rceil$. Thus there are such $g$ with $\sum_ip_i|f(y_i)-g(\lambda_i)|^2=O(N^{-2M})$. Then $\sum_im_i|f(y_i)-g(\lambda_i)|^2\le\max_i(m_i/p_i)\,O(N^{-2M})$, and $\max_i(m_i/p_i)$ is bounded by a fixed power of $N$ with probability tending to one, because a gamma variable of shape $\beta/2$ is below $t$ with probability $O(t^{\beta/2})$. The same argument applies to equal marks.
+\end{proof}
+
+\section{Identification of the projections}\label{sec:ident}
+
+Take $E$ uniformly distributed on $(-2,2)$, independently of everything else, and consider $E$, the marked points $y_i$, and the entries of $P_{N,x}$ between them. The point counts in windows are tight by the bulk limit \cite[Theorem 1]{VV} and dominated convergence in $E$, and the entries are bounded by one, so along subsequences there are local limits, consisting of $E$, a copy of $\Xi$ with marks, and a positive contraction $A$\phantomsection\label{d:A0} on $\ell^2(\Xi)$. Set $r=r(x,E)=T/a$. By Lemma \ref{lem:incl}, applied to a countable dense family of test functions (the tails are negligible on average, since $\int dE\,\E\sum_im_i(1+N|\lambda_i-E|)^{-k}\ind_{N|\lambda_i-E|>R}\le2\int_R^\infty(1+u)^{-k}du$), $\langle v_f,Av_f\rangle=\|v_f\|^2$ for all $f$ of bandwidth less than $r$, so $A\ge P_r$.
+
+\begin{proposition}\label{prop:ident}
+For almost every $E$ the limit is $A=P_{r(x,E)}$. Consequently the whole sequence converges.
+\end{proposition}
+
+\begin{proof}
+Integrating over $E\in\R$ the sum of $(P_{N,x})_{ii}$ over the cell $0\le N(\lambda_i-E)<1$ gives exactly $\lceil Nx\rceil/N$. In the variable $y$ this cell is $[0,a)$. By Fatou's lemma on compact sets of $E$,
+\[
+\int_{-2}^2\E\sum_{y\in[0,a)}A_{yy}\,dE\le x .
+\]
+On the other hand $A\ge P_r$, and by \eqref{eq:trace} and stationarity the left side is at least
+\[
+\int_{-2}^2car\,dE=\frac1\pi\int_{-2}^2\Bigl(a-\sqrt{(a^2-x)_+}\Bigr)dE=x .
+\]
+The same applies to every translate of the cell. Hence the diagonal of $A-P_r\ge0$ vanishes almost surely, and $A=P_r$.
+\end{proof}
+
+With the identity in place of $P_{N,x}$ the same integration gives total mass one in the limit, both for counts and for marks. Hence these are uniformly integrable for the averaged bulk law, and the region $|E|>2$ carries a vanishing part of the mass; the same holds for the marked diagonal entries, which are bounded by the marks.
+
+We also need that local averages over $E$ become deterministic. Let $F$ be a bounded continuous function of $E$ and of the unscaled configuration $Z_N(E)$ of marked points $N(\lambda_i-E)$, and let $I_N=\int_JF(E,Z_N(E))\,dE$\phantomsection\label{d:IN} over a compact interval $J\subset(-2,2)$, with $I$ the integral of the limiting expectation. Replacing $F$ by its average over translations of the configuration by $v\in[0,R]$ changes $I_N$ by $o(1)$, since this amounts to shifting $E$ by $v/N$. The Cauchy--Schwarz inequality and local convergence, applied also to pairs of translates, give
+\[
+\limsup_N\E|I_N-I|^2\le|J|\int_J\operatorname{Var}\bigl[A_RF(E,Z(E))\bigr]dE ,
+\]
+where $A_RF$ is the translation average and $Z(E)$ the limiting configuration. The variance tends to zero as $R\to\infty$ by mixing. For functions that involve the matrix entries, we approximate them in mean by bounded continuous functions of $E$ and the points alone (in the limit the entries are a measurable function of these, by Proposition \ref{prop:ident}), and transfer the error by joint convergence. The bounds of the previous paragraph extend the conclusion to diagonal sums and to the quadratic forms used below.
+
+\section{The time curve}\label{sec:time}
+
+The span defining $P_r$ is invariant under complex conjugation, so $P_r$ is real symmetric, and $B_r$ is real and even by stationarity. For a compactly supported $g$, \eqref{eq:trace} and the Cauchy--Schwarz inequality give $|\int B_rg|\le(cr)^{1/2}(\int p|g|^2)^{1/2}$, so $B_r$ is bounded in $L^2$ uniformly in $r$; moreover $|B_r(u)|\le p(u)$. Expanding the quadratic form and using stationarity of the pair measure,
+\begin{equation}\label{eq:form}
+\E\langle v_f,(I-P_r)v_f\rangle=c\int|\hat f(s)|^2q_r(s)\,\frac{ds}{2\pi} .
+\end{equation}
+Testing with functions $\hat f$ concentrated at a point shows that $0\le q_r\le1$ almost everywhere, and $q_r=0$ on $(-r,r)$.
+
+\begin{proof}[Proof of Theorem \ref{thm:limit}]
+Let $g$ be bounded and continuous on $\R$, let $w_i(s)=\sqrt{m_i}\,g(\lambda_i)\ee^{iNs\lambda_i}$\phantomsection\label{d:wi}, and let
+\[
+F_{N,x}(s)=N^{-1}\langle w(s),(I-P_{N,x})w(s)\rangle .
+\]
+By Plancherel's theorem, $\int F_{N,x}(s)|\hat f(s)|^2\,ds/(2\pi)$ equals
+\[
+\int\bigl\|(I-P_{N,x})\bigl(\sqrt{m_i}\,g(\lambda_i)f(N(\lambda_i-E))\bigr)_i\bigr\|^2\,dE .
+\]
+Truncating to bounded windows (the tails are controlled as in Section \ref{sec:ident}), replacing $g(\lambda_i)$ by $g(E)$, and applying Proposition \ref{prop:ident}, \eqref{eq:form} to the test $y\mapsto f(y/a)$, and the law of large numbers of Section \ref{sec:ident}, this converges in mean to
+\[
+\int|\hat f(s)|^2\int_{-2}^2ca\,|g(E)|^2\,q_{r(x,E)}(s/a)\,dE\,\frac{ds}{2\pi},
+\]
+and similarly $N^{-1}\sum_im_i|g(\lambda_i)|^2\to\int ca|g|^2$. Now integrate over $x\in(0,1)$. On the left, $\int_0^1(I-P_{N,x})\,dx$ is the operator which multiplies $u_j$ by $j/N$. On the right the integrand vanishes for $x\ge a^2$ (then $r=1$), and for $x<a^2$ the substitution $x=a^2(2r-r^2)$ turns $\int_0^1q_{r(x,E)}(s/a)\,dx$ into $a^2h(s/a)$, with $h$ as in \eqref{eq:h}. Hence $\int_0^1F_{N,x}(s)\,dx$ converges, tested against $|\hat f|^2$, to
+\[
+C_g(s)=\int_{-2}^2ca^3|g(E)|^2h(s/a)\,dE .\phantomsection\label{d:Cg}
+\]
+The functions $\int_0^1F_{N,x}\,dx$ are Lipschitz with constant at most $2\max_i|\lambda_i|\,N^{-1}\sum_im_i|g(\lambda_i)|^2$, because in the basis $(u_j)$ the matrix $H_N$ is tridiagonal with entries bounded by $\max|\lambda_i|$, and $\max|\lambda_i|\to2$ in probability. Equicontinuity and a diagonal argument over a countable family of $f$ give locally uniform convergence in probability to the Lipschitz representative of $C_g$, and boundedness of the second moment of the total mass gives convergence in mean. For $g=1$ the function $\int_0^1F_{N,x}(s)\,dx$ equals $(N^{-1}\sum m_i)\,K_N(-Ns)/N$, $N^{-1}\sum m_i\to1$, and $K_N$ is even.
+
+It remains to fix $h$. Taking $g$ concentrated near $0$ with $\int ca|g|^2=1$, the functions $C_g$ converge to $h$ as distributions, and they are $4$-Lipschitz up to $o(1)$. From \eqref{eq:form}, $0\le h(t)\le\int_0^{\min(1,|t|)}2(1-r)\,dr\le2|t|$ almost everywhere. So $h$ has a $4$-Lipschitz representative with $h(0)=0$, and \eqref{eq:C} holds everywhere. Finally $C'(s)=\int ca^2h'(s/a)\,dE$ for $s>0$, and this is continuous in $s$, since the image of $a^2\,dE$ under $E\mapsto\log a$ has an integrable density and translation is continuous in $L^1$.
+\end{proof}
+
+\section{The plateau and the overshoot}\label{sec:plateau}
+
+\begin{proof}[Proof of parts \textup{(ii)} and \textup{(iii)} of Theorem \ref{thm:shape}]
+Let $H=\int_0^12(1-r)(1-D_r/c)\,dr$\phantomsection\label{d:Hh} and $B=\int_0^12(1-r)B_r\,dr$. Then $h=H-\hat B/c$ with $\hat B\in L^2$, and since $h$ is Lipschitz, $h(s)\to H$ as $|s|\to\infty$. Since $\int ca^3\,dE=3/4$, dominated convergence gives $C(s)\to L=3H/4$. That $C'(s)\to0$ is shown in Section \ref{sec:ramp}. At finite $N$ the spectrum is simple, so the infinite-time average of $\langle u_0,\ee^{itH_N}(I-P_{N,x})\ee^{-itH_N}u_0\rangle$ is $\sum_i(m_i/\sum m)(1-(P_{N,x})_{ii})$. By Proposition \ref{prop:ident}, the law of large numbers, and integration over $x$, this converges to the same $L$ in probability.
+
+For equal marks \eqref{eq:trace} gives $D_r=cr$, so $H=2/3$ and $L=1/2$. For gamma marks, fix a point $y$ and the other marks, and let the mark at $y$ be multiplied by $\mu>0$. The range of $P_r$ is mapped by an invertible diagonal operator, and maximising $|\psi_y|^2/\|\psi\|^2$ over the range shows that the diagonal entry $\vartheta$ of $P_r$ at $y$ becomes $\mu\vartheta/(1-\vartheta+\mu\vartheta)$. Every $\vartheta$ is positive, since some test function does not vanish at $y$, and for $r<1$, by \eqref{eq:trace}, $\vartheta<1$ for a set of points of positive intensity. So the entry is an increasing function of the mark at $y$, strictly increasing on that set, and the covariance of $m_y$ with $(P_r)_{yy}$ is positive there. Summing over points, $D_r>cr$. Also $D_r<c$. Hence $0<H<2/3$ and $0<L<1/2$.
+
+For (iii), by \eqref{eq:C} and the change of variables $u=av$, $L-C$ is the Fourier transform of $b(v)=\int_{-2}^2a^4B(av)\,dE$\phantomsection\label{d:bv}. This $b$ is in $L^2$, bounded, and $b(v)\to0$ as $v\to0$, since $|B_r|\le p$. Therefore
+\[
+\int_\R(L-C(s))\,\ee^{-s^2/(2R^2)}\,ds=\int b(v)\,\sqrt{2\pi}\,R\,\ee^{-R^2v^2/2}\,dv\to0
+\]
+as $R\to\infty$. If $C\le L$ everywhere, the left side would be bounded below by a positive constant, because $C(0)=0<L$. Hence $C(s)>L$ for some $s>0$, and since $C\to L$ the maximum is attained at a finite positive time. The limit $L$ of $C$ is smaller than the maximum, so $C$ takes values below the maximum to the right of the last maximiser. By the mean value theorem $C'$ is then negative somewhere beyond that point, and by continuity it is negative on an interval.
+\end{proof}
+
+\section{The ramp}\label{sec:ramp}
+
+\begin{proof}[Proof of part \textup{(i)} of Theorem \ref{thm:shape}]
+Let $\langle A,A'\rangle_*=\E\sum_{y\in[0,1),\,z}\overline{A_{yz}}A'_{yz}$\phantomsection\label{d:star}. For a bounded interval $I$ let $k_I(u)=\int_I\ee^{isu}\,ds/(2\pi)$ and $(A_I)_{yz}=\sqrt{m_ym_z}\,k_I(z-y)/c$. By \eqref{eq:form}, $\langle P_r,A_I\rangle_*=\int_I(1-q_r)\,ds/(2\pi)$. Uniformly for intervals $I,J$ in a bounded set, as $d\downarrow0$\phantomsection\label{d:dr},
+\[
+\langle A_{dI},A_{dJ}\rangle_*=d\,|I\cap J|/(2\pi)+O(d^{1+\gamma}):
+\]
+the diagonal terms are $O(d^2)$, and the others equal $\frac{d}{c^2}\int p(v/d)\overline{k_I(v)}k_J(v)\,dv$, to which \eqref{eq:pair}, the bound $|k_I(v)|\le C/(1+|v|)$ and Parseval apply. Since $q_r=0$ on $(-r,r)$ and $\|P_r\|_*^2=cr$ by \eqref{eq:trace}, this gives $\|P_{db}-A_{d(-b,b)}\|_*^2=O(d^{1+\gamma})$, uniformly for bounded $b$. Pairing with $A_{dI}$, whose norm is $O(\sqrt d)$, we get
+\[
+\int_Iq_{db}(dt)\,dt=|I\setminus(-b,b)|+O(d^{\gamma/2}).
+\]
+Put $r=db$ in \eqref{eq:h}; only $b$ up to the largest $|t|$ in $I$ contributes to the difference, and there $2(1-db)=2+O(d)$. Hence $\int_I(h(dt)/d-2|t|)\,dt=O(d^{\gamma/2})$. Apply this to an interval of length $d^{\gamma/4}$ starting at $1$; the integrand is $6$-Lipschitz. Therefore $h(d)=2d+O(d^{1+\gamma/4})$, and the bound holds for all $d>0$ since $h$ is bounded. Integrating against $ca^3\,dE$ with $d=|s|/a$ and using $2\int ca^2\,dE=16/(3\pi)$ gives the expansion of $C$.
+
+For the derivative, $h'(st)\to2$ as $s\downarrow0$ and $h'(st)\to0$ as $s\to\infty$, weakly against integrable functions of $t>0$: integrate by parts against smooth compactly supported functions using $h(st)/s$, then use $|h'|\le4$. The image of $a^2\,dE$ under $E\mapsto1/a$ has an integrable density, so the formula for $C'$ gives $C'(0+)=16/(3\pi)$ and $C'(\infty)=0$.
+\end{proof}
+
+\section{The circular ensemble}\label{sec:circle}
+
+In the rest of the paper $\beta\in\{1,2\}$ and the marks are gamma variables with shape and rate $\beta/2$. We compute $q_r$ using the circular ensemble. Let $\theta_1,\dots,\theta_n$\phantomsection\label{d:circ} be the points of the circular $\beta$-ensemble, put $x=n\theta/2$, a configuration on a circle of length $\pi n$ with density $c$, and attach independent marks $m_x$. As $n\to\infty$ the marked configuration converges to $(\Xi,m)$, all correlation functions converge uniformly on compact sets, and hence all moments of counts in bounded windows are bounded \cite{Mehta}; for $\beta=1,2$ the limit is the same as for the Gaussian ensembles \cite{VV}.
+
+Let $P_{n,r}$\phantomsection\label{d:Pnr} be the projection onto the span of the vectors $(\sqrt{m_x}\,\ee^{2ilx/n})_x$, $|l|\le\lfloor nr/2\rfloor$. For $r<1$ and large $n$ its rank $2\lfloor nr/2\rfloor+1$ is less than $n$. Its local limit is $P_r$: if $f$ has bandwidth less than $r$, the periodisation of $f$ with period $\pi n$ has Fourier coefficients $\hat f(2l/n)/(\pi n)$, so its sampled vector lies in the range, and on a period it differs from $f$ by $O_A(n^{-A})$. So every local limit of $P_{n,r}$ dominates $P_r$; by rotation invariance its expected diagonal per unit length is the limit of $\mathrm{rank}/(\pi n)$, namely $cr$; hence it equals $P_r$ by \eqref{eq:trace}. The expected quadratic forms $\E\|(I-P_{n,r})(\sqrt{m_x}f(x))_x\|^2$ for periodised tests $f$ of any bandwidth converge to \eqref{eq:form}, by truncation, the uniform moment bounds, and the decay of $f$.
+
+\section{Splitting the circular recurrence}\label{sec:split}
+
+Let $\omega$\phantomsection\label{d:om} be the probability measure on the unit circle with masses $m_x/\sum m$ at $z=\ee^{i\theta}$. Set $d=2\lfloor nr/2\rfloor$\phantomsection\label{d:d}, and let $Q_l$\phantomsection\label{d:Ql} be the expectation of the squared distance in $L^2(\omega)$ from $z^{-l}$ to the polynomials of degree at most $d$, $l\ge0$; thus $Q_0=0$. For $p>0$ let $\xi=\ee^{-p/n}$\phantomsection\label{d:xi}.
+
+\begin{lemma}\label{lem:laplace}
+For every $p>0$,
+\begin{equation}\label{eq:laplace}
+\lim_{n\to\infty}\sum_{l\ge0}\xi^l(Q_{l+1}-Q_l)=p\int_0^\infty\ee^{-px}q_r(r+2x)\,dx .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying by $z^{d/2}$ and conjugating shows that the expected squared distance from $\ee^{ij\theta}=\ee^{2ijx/n}$ to $\operatorname{span}\{\ee^{il\theta}:|l|\le d/2\}$ equals $Q_l$ for $j=d/2+l$, $l\ge0$, and vanishes for $|j|\le d/2$. Take a periodised test with coefficients $c_j=\hat f(2j/n)/(\pi n)$. Rotation invariance kills the cross terms, $\sum_xm_x$ has mean $n$ and is independent of $\omega$, and therefore
+\[
+\E\|(I-P_{n,r})(\sqrt{m_x}f(x))_x\|^2=\sum_j|c_j|^2\,n\,Q_{|j|-d/2}=\frac1{2\pi^2}\sum_j\frac2n\,\Bigl|\hat f\Bigl(\frac{2j}n\Bigr)\Bigr|^2Q_{|j|-d/2},
+\]
+with $Q_l=0$ for $l\le0$. Comparing with \eqref{eq:form} and Section \ref{sec:circle}, the measures with mass $\frac2nQ_{j-d/2}$ at the points $2j/n$, $j>0$, converge vaguely on $(0,\infty)$ to $q_r(s)\,ds$. Since $Q_0=0$ and $0\le Q_l\le1$, summation by parts gives $\sum_{l\ge0}\xi^l(Q_{l+1}-Q_l)=(1-\xi)\sum_{l\ge1}\xi^{l-1}Q_l$, and \eqref{eq:laplace} follows with $2j/n=(d+2l)/n\to r+2x$, $x=\lim l/n$.
+\end{proof}
+
+Let $\varphi_j$ be the orthonormal polynomials of $\omega$ with positive leading coefficients, $\varphi_j^*(z)=z^j\overline{\varphi_j(1/\bar z)}$, and $b_j=z\varphi_j/\varphi_j^*$\phantomsection\label{d:bf}. By \cite[(1.9) and Proposition 1.7]{BNR} the Verblunsky coefficients $\alpha_0,\dots,\alpha_{n-1}$ are independent, with uniformly distributed arguments, $|\alpha_j|^2$ having the Beta law with parameters $(1,\beta(n-j-1)/2)$, and $|\alpha_{n-1}|=1$. With $\rho_j=\sqrt{1-|\alpha_j|^2}$ and suitable normalisation of $\alpha_j$,
+\begin{equation}\label{eq:rec}
+\varphi_{j+1}^*=\varphi_j^*\,\frac{1-\alpha_jb_j}{\rho_j},\quad
+b_{j+1}=z\,\frac{b_j-\bar\alpha_j}{1-\alpha_jb_j},\quad
+f_j=\frac{\alpha_j+zf_{j+1}}{1+\bar\alpha_jzf_{j+1}},\quad b_0=z,\ f_{n-1}=\alpha_{n-1}.
+\end{equation}
+The $b_j$ and $f_j$ are inner functions (finite Blaschke products), $\varphi_j^*$ has no zeros in the closed disc, and $\omega$ is carried by the roots of $b_df_d=1$ on the circle, with masses
+\begin{equation}\label{eq:mass}
+\bigl(|\varphi_d^*|^2\,\partial_\theta\arg(b_df_d)\bigr)^{-1} .
+\end{equation}
+Indeed the root equation propagates to $b_{n-1}\alpha_{n-1}=1$, the vanishing of the terminal polynomial; at a root the quantity \eqref{eq:mass} does not depend on the index, and at the last index it is the reciprocal of the reproducing kernel on the diagonal.
+
+Let $a_{n,k}=\E\bigl|b_d(\sqrt\xi)^k/\varphi_d^*(\sqrt\xi)\bigr|^2$ and $b_{n,k}=\E|f_d(\sqrt\xi)|^{2k}$\phantomsection\label{d:ank}.
+
+\begin{lemma}\label{lem:split}
+\begin{equation}\label{eq:split}
+\sum_{l\ge0}\xi^l(Q_{l+1}-Q_l)=\sum_{k\ge0}a_{n,k}\,(b_{n,k}-b_{n,k+1}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $K_d(z,w)=\sum_{i\le d}\varphi_i(z)\overline{\varphi_i(w)}$\phantomsection\label{d:Kd}. Since $\|\mathrm{proj}\,z^{-l}\|^2=\iint K_d(z,w)(z\bar w)^l\,d\omega\,d\omega$ and $Q_l=1-\|\mathrm{proj}\,z^{-l}\|^2$, the left side of \eqref{eq:split} is $\E\iint K_d(z,w)\frac{1-z\bar w}{1-\xi z\bar w}\,d\omega(z)\,d\omega(w)$. By the Christoffel--Darboux formula, $(1-z\bar w)K_d(z,w)=\varphi_d^*(z)\overline{\varphi_d^*(w)}\,(1-b_d(z)\overline{b_d(w)})$, so expanding $(1-\xi z\bar w)^{-1}$,
+\[
+\text{left side}=\E\sum_{j\ge0}\xi^j\Bigl(\Bigl|\int\varphi_d^*z^j\,d\omega\Bigr|^2-\Bigl|\int\varphi_d^*b_dz^j\,d\omega\Bigr|^2\Bigr).
+\]
+Drop the index $d$. Multiplying $\alpha_d,\dots,\alpha_{n-1}$ by $\ee^{i\psi}$ multiplies $f$ by $\ee^{i\psi}$, preserves the law, and does not change $b$ and $\varphi^*$; so we may average over $\psi$. By \eqref{eq:mass}, formally
+\[
+d\omega_\psi=|\varphi^*|^{-2}\sum_{m\in\mathbb Z}(bf)^m\ee^{im\psi}\,d\theta/2\pi
+\]
+(insert factors $R^{|m|}$ and let $R\uparrow1$; the convergence is uniform in $\psi$). Averaging over $\psi$, the two terms become sums over $m$ of the squared moduli of
+\[
+\int z^j\,\frac{(bf)^m}{\overline{\varphi^*}}\,\frac{d\theta}{2\pi},\qquad\int z^j\,\frac{b\,(bf)^m}{\overline{\varphi^*}}\,\frac{d\theta}{2\pi}.
+\]
+On the circle $b/\overline{\varphi^*}=z^{d+1}/\varphi^*$, so the first integral vanishes for $m\ge1$ and the second for $m\ge0$. For the remaining $m=-k$ ($k\ge0$ in the first, $k\ge1$ in the second) the integrals are complex conjugates of the $j$th Taylor coefficients of $(bf)^k/\varphi^*$, respectively $b^{k-1}f^k/\varphi^*$. By Parseval at radius $\sqrt\xi$, the sum over $j$ with weights $\xi^j$ is
+\[
+\sum_{k\ge0}\int_0^{2\pi}\Bigl|\frac{b^k}{\varphi^*}\Bigr|^2\bigl(|f|^{2k}-|f|^{2k+2}\bigr)(\sqrt\xi\,\ee^{i\theta})\,\frac{d\theta}{2\pi}.
+\]
+The terms are nonnegative. Now $b,\varphi^*$ depend on $\alpha_0,\dots,\alpha_{d-1}$ and $f$ on the rest, so they are independent, and the moduli of each are rotation invariant in law (rotating $z$ amounts to rotating the arguments of the coefficients). This gives \eqref{eq:split}.
+\end{proof}
+
+\section{Limits of the two blocks}\label{sec:blocks}
+
+Let $\mathcal L$\phantomsection\label{d:Lc} be the generator of the walk on $\{0,1,\dots\}$ with rates $(k+1)^2$ up and $k^2$ down, $(\mathcal La)_k=(k+1)^2(a_{k+1}-a_k)+k^2(a_{k-1}-a_k)$, and let $\kappa=2/\beta$\phantomsection\label{d:kap}. Let $t=-\log(1-r)$, $\delta=1-r$\phantomsection\label{d:delta}, $v=p\,\ee^{-t}=p\delta$\phantomsection\label{d:v}.
+
+\begin{lemma}\label{lem:blocks}
+As $n\to\infty$, $a_{n,k}\to a_k(t)$, the bounded solution of
+\begin{equation}\label{eq:ak}
+a_k'=\kappa(\mathcal La)_k-p\,\ee^{-t}k\,a_k,\qquad a_k(0)=1,
+\end{equation}
+which satisfies $0\le a_k\le1$, and $b_{n,k}\to B_k(v)$\phantomsection\label{d:Bk}, where
+\[
+B_k(v)=\E_k\exp\Bigl(-v\int_0^\infty\ee^{-u}S_u\,du\Bigr)
+\]
+and $S$ is the walk from $k$ with rates $\kappa k^2$ up and down, absorbed at $0$. Moreover $B_k(v)\to0$ as $k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Forward block. In \eqref{eq:rec}, $b_{j+1}^k/\varphi_{j+1}^*=z^k\,g(b_j)/\varphi_j^*$ with $g(w)=\rho_j(w-\bar\alpha_j)^k(1-\alpha_jw)^{-(k+1)}$. Expanding $g(w)=\sum_l c_lw^l$ and averaging the argument of $\alpha_j$ removes the cross terms, so
+\[
+\E\Bigl|\frac{b_{j+1}^k}{\varphi_{j+1}^*}\Bigr|^2=\xi^k\sum_l\E|c_l|^2\,\E\Bigl|\frac{b_j^l}{\varphi_j^*}\Bigr|^2 ,
+\]
+all at $z=\sqrt\xi$. On $|w|=1$, $|g|^2$ is a Poisson kernel, so $\sum_l\E|c_l|^2=1$. Since $c_{k-1}\approx-k\bar\alpha_j$ and $c_{k+1}\approx(k+1)\alpha_j$, and $\E|\alpha_j|^2=2/(\beta h)+O(h^{-2})$ with $h=n-j-1$, the row $(\E|c_l|^2)_l$ is that of $I+\frac{\kappa}{h}\mathcal L$ with error $O_k(h^{-3/2})$ in total variation. The initial vector is $\xi^k$. With $t_j=-\log(1-j/n)$ one has $t_{j+1}-t_j=1/h+O(h^{-2})$ and $\xi^k=\ee^{-pk\,\ee^{-t_j}(t_{j+1}-t_j)(1+o(1))}$. The row bound gives equicontinuity in $t_j$, and every limit solves \eqref{eq:ak}; $0\le a_{n,k}\le1$ by induction.
+
+The walks with these rates do not explode: applying the generator to $1+k$ shows that the probability of reaching level $M$ before time $t$ is at most $\ee^{Ct}(1+k)/(1+M)$. Running the walk with time reversed and weighting by the exponential of minus the accumulated killing gives a martingale up to the exit time, which proves uniqueness of bounded solutions of \eqref{eq:ak} and of the similar equations below.
+
+Backward block. In the same way $\E|f_j|^{2l}=\sum_m\E|c'_m|^2\,\xi^m\,\E|f_{j+1}|^{2m}$, where the $c'_m$ are the Taylor coefficients of $((\alpha_j+w)/(1+\bar\alpha_jw))^l$, and the row $(\E|c'_m|^2)_m$ is that of the identity plus $\kappa l^2/h$ times the symmetric nearest neighbour difference. The terminal vector is $1$. Couple the chain obtained by increasing $j$ from $d$ with the walk $S$ in the time $u=\log((n-d)/(n-j))$, stopped at levels $0$ and $M$ and at time $U$. The accumulated discount $(p/n)\sum_jS$ converges to $p\delta\int\ee^{-u}S_u\,du$; after absorption the factors are one; and the walk reaches $M$ before $0$ with probability $k/M$. Let $U\to\infty$ and then $M\to\infty$. That $B_k(v)\to0$ follows from the explicit density below when $\beta=2$, and is shown in Section \ref{sec:goe} when $\beta=1$.
+\end{proof}
+
+Since $a_{n,k}\le1$, the tail of \eqref{eq:split} beyond $k=K$ is at most $b_{n,K}$. Hence \eqref{eq:laplace} and \eqref{eq:split} give
+\begin{equation}\label{eq:master}
+p\int_0^\infty\ee^{-px}q_r(r+2x)\,dx=\sum_{k\ge0}a_k(t)\,\bigl(B_k(v)-B_{k+1}(v)\bigr).
+\end{equation}
+
+\section{The unitary ensemble with a Haar start}\label{sec:gue}
+
+Let $\beta=2$. Let $J_u$\phantomsection\label{d:Ju} be the walk started at $1$ with rates $k(k+1)$ up and $k^2$ down, absorbed at $0$ at the time $\tau$\phantomsection\label{d:tau}, and on $\{\tau<\infty\}$ let $A=\int_0^\tau\ee^uJ_u\,du$\phantomsection\label{d:Area}.
+
+\begin{proposition}\label{prop:gue}
+For $0<r<1$, $\delta=1-r$, $t=-\log\delta$ and almost every $s>0$,
+\begin{equation}\label{eq:gueq}
+q_r(s)=\delta\,\ind_{s>r}-\tfrac12\,\E\Bigl[\ind_{\tau\le t}\min\{(s-r-2\delta A)_+,\,2\delta\}\Bigr].
+\end{equation}
+Consequently, with $I_\delta=[1-\delta+2\delta A,\,1+\delta+2\delta A]$,
+\begin{equation}\label{eq:guehL}
+h'(s)=2(1-s)_+^2-\int_0^1\delta\,\P\bigl(\tau\le-\log\delta,\ s\in I_\delta\bigr)\,d\delta,\qquad L=\tfrac12\bigl(1-\E\,\ee^{-3\tau}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cite[Propositions 4 and 26 and (36)]{LQVV} (their walk has half our rates and discount $\ee^{-u/2}$, which gives the same law after a change of time), for $k\ge1$ the variable $\int_0^\infty\ee^{-u}S_u\,du$ has the density
+\[
+k\Bigl(\frac{y^{k-1}}{(1+y)^k}-\ind_{y>1}\frac{(y-1)^k}{y^{k+1}}\Bigr),\qquad y>0 .
+\]
+With $H_k(y)=y^k(1+y)^{-k-1}$\phantomsection\label{d:Hk} this gives $B_k(v)=k\int_0^\infty\ee^{-vy}(H_{k-1}-\ee^{-v}H_k)\,dy$. Using $(1+y)H_k'=kH_{k-1}-(k+1)H_k$ and $yH_k'=kH_k-(k+1)H_{k+1}$ and integrating by parts, for all $k\ge0$,
+\begin{equation}\label{eq:Bdiff}
+B_k(v)-B_{k+1}(v)=\int_0^\infty\ee^{-vy}H_k(y)\,\bigl[v-(1-\ee^{-v})(1-vy)\bigr]\,dy .
+\end{equation}
+Let $L_j(z)=\sum_{i\le j}\binom ji(-z)^i/i!$\phantomsection\label{d:Lj} be the Laguerre polynomials and
+\[
+M_j(t)=p\int_0^\infty\ee^{-vy}L_j(vy)\sum_{k\ge0}a_k(t)H_k(y)\,dy .
+\]
+These are bounded by $\ee^t$, because $\sum_kH_k=1$ and $\int_0^\infty\ee^{-z}L_j^2=1$, and $M_j(0)=\ind_{j=0}$. With\phantomsection\label{d:Y} $Y=y(y+1)$ one has $YH_k'+yH_k=kH_k$, and since $H_{k+1}=yH_k/(1+y)$ and $H_{k-1}=(1+y)H_k/y$, both $(\mathcal LH)_k$ and $\partial_y(Y\partial_yH_k)$ are equal to $(k^2-(2k+1)y)H_k/Y$. Differentiating $M_j$, using \eqref{eq:ak}, moving $\mathcal L$ onto $H$ by symmetry and integrating by parts (the boundary terms vanish because $Y(0)=0$ and by the exponential decay), the operator on $\ee^{-vy}P(vy)$ becomes $\ee^{-z}(z+v)[zP''+(1-z)P']$ at $z=vy$. For $P=L_j$ the bracket is $-jL_j$, and $zL_j=(2j+1)L_j-(j+1)L_{j+1}-jL_{j-1}$. Hence
+\[
+M_j'=j(j+1)(M_{j+1}-M_j)+j^2(M_{j-1}-M_j)-v\,j\,M_j .
+\]
+So $M_0=1$, and, running the walk $J$ with time reversed (the killing at elapsed time $u$ uses $p\,\ee^{-(t-u)}$), $M_1(t)=\E[\ind_{\tau\le t}\ee^{-vA}]$. By \eqref{eq:Bdiff}, the right side of \eqref{eq:master} is $\frac1p\bigl(vM_0-(1-\ee^{-v})M_1\bigr)$. Hence
+\[
+p\int_0^\infty\ee^{-px}q_r(r+2x)\,dx=\delta-\frac{1-\ee^{-p\delta}}{p}\,\E\bigl[\ind_{\tau\le t}\ee^{-p\delta A}\bigr].
+\]
+The right side is the transform of \eqref{eq:gueq} at $s=r+2x$. Laplace transforms determine bounded functions, and $q_r=0$ on $(0,r)$ by Section \ref{sec:time}. This proves \eqref{eq:gueq}.
+
+For \eqref{eq:guehL}, insert \eqref{eq:gueq} into \eqref{eq:h}, with $dr=d\delta$ and weight $2\delta$: the jump of the first term at $s=r$ gives $2(1-s)_+^2$, and the derivative of the minimum is $\ind_{s\in I_\delta}$. There are no atoms: given a finite absorbing sequence of jumps, $A$ is strictly monotone in the first holding time. Letting $s\to\infty$ in $h$ gives $H=\int_0^12\delta^2\,\P(\tau>-\log\delta)\,d\delta=\frac23(1-\E\,\ee^{-3\tau})$, and $L=3H/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:peak} for the GUE, without the bounds on $s_*$]
+Let $N(s)$\phantomsection\label{d:Ns} be the integral in \eqref{eq:guehL}. For $s\le1$ the right end of $I_\delta$ is at least $s$, and the condition $s\ge1-\delta+2\delta A$ becomes weaker as $s$ increases; so $N$ is nondecreasing on $[0,1]$, and $N(0+)=0$. Also $N>0$ on $[1,\infty)$: a holding time $u$ at $1$ followed by absorption, with $2(\ee^u-1)>1$ and $\delta<\ee^{-u}$, covers $(1,1+2(1-\ee^{-u}))$, holding times near $0$ cover $1$, and for large $s$ one takes many upward jumps in a short time, a stay of length between $1/2$ and $1$ at a high level, and a fast descent, with $\delta<\ee^{-2}$. Hence $h'=2(1-s)_+^2-N$ decreases strictly from $2$ on $[0,1]$ and has exactly one zero $b\in(0,1)$; after $b$ it is negative.
+
+Moreover $h''<0$ on $(0,1)$. Integrating over $\delta$ first, $N(s)=\E\,\tfrac12\bigl[\ee^{-2\tau}-(1-s)^2/(1-2A)^2\bigr]_+$ (paths with $2A\ge1$ do not contribute). On compact subintervals the derivative of the active expression is bounded, and the threshold has probability zero, so $h''$ is continuous and at most $-4(1-s)$.
+
+\begin{lemma}\label{lem:energy}
+Let $h'$ be bounded, with $h'(0+)>0$, continuously differentiable with $h''<0$ on $(0,b)$, $h'(b)=0$, and $h'<0$ almost everywhere on $(b,\infty)$\phantomsection\label{d:zb}. Then $C'$ defined by $C'(s)=\int ca^2h'(s/a)\,dE$ has exactly one zero $s_*$, $C'>0$ on $(0,s_*)$, $C'<0$ on $(s_*,\infty)$, $C''(s_*)<0$, and $s_*<b$.
+\end{lemma}
+
+\begin{proof}
+For $0<s<b$ split $C'$ into the parts with $s/a<b$ and $s/a>b$. The first is positive, and its derivative $\int ca\,h''(s/a)\ind_{s/a<b}\,dE$ is negative (the boundary term vanishes since $h'(b)=0$). In the second substitute $v=s/a$; it equals
+\[
+-4cs^4\int_b^\infty\frac{|h'(v)|}{v^5\sqrt{1-s^2/v^2}}\,dv ,
+\]
+which is strictly decreasing with negative derivative. So $C''<0$ on $(0,b)$. Near $0$, $C'>0$, and for $s\ge b$, $C'(s)<0$ since $s/a>b$ almost everywhere.
+\end{proof}
+
+Lemma \ref{lem:energy} gives the assertion. For the plateau, let $R_k=\E_k\,\ee^{-3\tau_{k-1}}$, where $\tau_{k-1}$ is the hitting time of $k-1$. Conditioning on the first step,
+\begin{equation}\label{eq:Rk}
+R_k=\frac{k^2}{3+k^2+k(k+1)(1-R_{k+1})},\qquad L=\frac{1-R_1}2 .
+\end{equation}
+The map $R_{k+1}\mapsto R_k$ is increasing and $0\le R_{k}\le1$, so iterating downwards from $R_{128}=0$ and from $R_{128}=1$ in rational arithmetic encloses $L$ between $0.40337098$ and $0.40337102$.
+\end{proof}
+
+\section{The orthogonal ensemble with a Haar start: two walks}\label{sec:goe}
+
+Let $\beta=1$, so $\kappa=2$. Define walks $U$ on $\{0,1,\dots\}$ and $R$ on $\{1,2,\dots\}$\phantomsection\label{d:UR} by the rates
+\[
+\begin{array}{c|cc}
+ & k\to k+1 & k\to k-1\\\hline
+ U & (2k+1)(k+1) & 2k^2\\
+ R & (2k-1)(k+1) & 2k(k-1)
+\end{array}
+\]
+with generators $Q$ and $D$. Let $R$ start at $1$, let $T$ be an independent exponential variable of mean one, and set
+\[
+X_T=\int_0^T\ee^{u-T}R_u\,du,\qquad A_t=\int_0^t\ee^uU_u\,du .
+\]
+
+\begin{proposition}\label{prop:goe}
+For $0<r<1$ and almost every $s>0$,
+\begin{equation}\label{eq:goeq}
+q_r(s)=\delta\,\P_0\bigl(U_t=0,\ r+2\delta A_t<s\bigr)-\delta\,\P_{R_T}\bigl(U_t=0,\ r+2\delta(A_t+X_T)<s\bigr),
+\end{equation}
+where the second probability includes the average over $R$ and $T$, $U$ starting at $R_T$. Moreover
+\begin{equation}\label{eq:goeL}
+r_k=\frac{2k^2}{3+2k^2+(2k+1)(k+1)(1-r_{k+1})},\qquad
+L=\frac{3}{2(4-r_1)}\Bigl(1-\sum_{k\ge1}G_k\prod_{i=1}^kr_i\Bigr),
+\end{equation}
+with $\pi_k=\binom{2k-2}{k-1}4^{1-k}$\phantomsection\label{d:pik}, $G_k=\pi_k/(2k)$\phantomsection\label{d:Gk}, and $r_k=\E_k\ee^{-3\tau_{k-1}}$\phantomsection\label{d:rk} for $U$.
+\end{proposition}
+
+\begin{proof}
+The walks do not explode and have all moments on compact time intervals, by the estimate of Lemma \ref{lem:blocks} applied to powers of $1+k$. We first complete Lemma \ref{lem:blocks}: for the walk $S$ with rates $2k^2$ started at $j$, the probability of going below $\sqrt j$ before time one is $O(j^{-1/2})$ (apply the same estimate to $1/(1+k)$), so $B_j(v)\to0$.
+
+For $j,k\ge0$ and $v>0$ set\phantomsection\label{d:TN}, with $y=2z/v$,
+\[
+T_j^k(v)=\int_0^\infty\ee^{-z}L_k(z)\Bigl(\frac{y}{1+y}\Bigr)^jdz,\qquad N_j^k=T_j^k-T_{j+1}^k=\int_0^\infty\ee^{-z}L_k(z)H_j(y)\,dz .
+\]
+Both are bounded by one. We claim that
+\begin{equation}\label{eq:Bgoe}
+B_j(v)=T_j^0(v)-\E\bigl[\ee^{-vX_T}T_j^{R_T}(v)\bigr].
+\end{equation}
+Let\phantomsection\label{d:Fj} $F_j=2j^2\Delta_j-vj-v\partial_v$, where $\Delta_j$ is the second difference in $j$ (the term is absent at $j=0$), and let\phantomsection\label{d:tD} $\tilde D$ be given by the formula for $D$ at every index $k\ge0$, so that $(\tilde Dg)_0=g_0-g_1$. Then
+\begin{equation}\label{eq:intertwine}
+(FT^k)_j=\bigl((\tilde D-1-vk)T_j^{\,\cdot}\bigr)_k .
+\end{equation}
+To see this take differences of consecutive $j$: the left side becomes $(2\mathcal L-vj-v\partial_v)N_j^k+vT_{j+1}^k$. Moving the derivatives as in the proof of Proposition \ref{prop:gue}, now with the weight $(v/2)\ee^{-z}P(z)$ in the variable $y$, $P=L_k$, the first term applies to $P$ the operator $(2z+v)[zP''+(1-z)P']+zP'-zP-P$; with $zL_k'=k(L_k-L_{k-1})$ and the three term recurrence this gives $(Q-1-vk)N_j^k$. Adding $vT_{j+1}^k$ adds $2zP$ under the integral, since $(y/(1+y))^{j+1}=yH_j$, which turns $Q$ into $\tilde D$. Both sides of \eqref{eq:intertwine} tend to $0$ as $j\to\infty$, so equality of the differences proves \eqref{eq:intertwine}.
+
+For fixed $u$ let\phantomsection\label{d:Xu} $X_u=\int_0^u\ee^{w-u}R_w\,dw$, so that $\partial_uX_u=R_u-X_u$ between jumps. Conditioning on the next jump and using \eqref{eq:intertwine},
+\[
+F_j\,\E\bigl[\ee^{-u-vX_u}T_j^{R_u}(v)\bigr]=\partial_u\E\bigl[\ee^{-u-vX_u}T_j^{R_u}(v)\bigr]
+\]
+(first on finite time intervals with a stop at a high level, removed by the moment bounds). Integrating over $u\in(0,\infty)$, the right side gives $-T_j^1(v)$, which equals $F_jT_j^0$ by \eqref{eq:intertwine}. So the right side of \eqref{eq:Bgoe} solves $F_jf=0$; it is bounded, equals $1$ at $j=0$, and tends to $1$ as $v\downarrow0$. Running the walk $S$ with $v$ replaced by $v\ee^{-u}$ identifies it with $B_j(v)$, and \eqref{eq:Bgoe} follows.
+
+Now let\phantomsection\label{d:Mk} $M_k=\frac p2\int_0^\infty\ee^{-z}L_k(z)\sum_ja_jH_j(y)\,dy$ with $z=vy/2$. The computation above, without the last term $-P$ since the prefactor is constant, gives $M'=(Q-vk)M$, with $M_k(0)=\ind_{k=0}$; hence $M_k(t)=\E_k[\ind_{U_t=0}\ee^{-vA_t}]$. Since $\sum_ja_jN_j^k=\delta M_k$, taking differences of \eqref{eq:Bgoe} in \eqref{eq:master} gives
+\[
+p\int_0^\infty\ee^{-px}q_r(r+2x)\,dx=\delta M_0-\delta\,\E\bigl[\ee^{-vX_T}M_{R_T}\bigr],
+\]
+which is the transform of \eqref{eq:goeq}.
+
+The walk $R$ is reversible with respect to $\pi_k$, and $g_k=1/(2k)$ solves $(1-D)g=\ind_{k=1}$; so $\P_k(R_T=1)=1/(2k)$ and by reversibility $\P(R_T=k)=\pi_k/(2k)=G_k=\pi_k-\pi_{k+1}$. The recursion for $r_k$ is first step conditioning. The expected time spent at $0$, discounted at rate $3$, starting at $0$ is $1/(4-r_1)$, and from $k$ it is multiplied by $r_1\cdots r_k$. Letting $s\to\infty$ in \eqref{eq:goeq} and integrating $2e^{-2t}\,dt$ (with $\delta=\ee^{-t}$) gives $H$, and $L=3H/4$.
+\end{proof}
+
+Starting at $m=2048$ with $0\le r_m\le1$ and $0\le Z_m\le\pi_m$, where\phantomsection\label{d:Zk} $Z_k=r_k(G_k+Z_{k+1})$, and iterating down to $k=1$ with outward rounding to multiples of $10^{-20}$, encloses $Z_1$ and $r_1$ and gives $0.34111682<L<0.34111695$.
+
+\section{The orthogonal ensemble with a Haar start: the single peak}\label{sec:goepeak}
+
+For\phantomsection\label{d:AJ} a generator $J'$, speeds $v_i$ and a discount $d>0$ write
+\[
+\mathcal A(J',v,d)f_i=\partial_s\bigl[(v_i-s)f_i\bigr]-(J'f)_i+d\,f_i,
+\]
+for families $f=(f_i)$ of signed measures on $[0,\infty)$ (and zero on $(-\infty,0)$) with uniformly bounded total variation. Put $\mathcal D=\mathcal A(D,2i,1)$\phantomsection\label{d:DQ}, $\mathcal Q=\mathcal A(Q,2i+1,3)$, $\rho_k=\binom{2k}{k}4^{-k}$, the reversible weights of $U$, and\phantomsection\label{d:Fg}
+\[
+g_i(ds)=\frac{2}{\pi_i}\,\P(R_T=i,\ 2X_T\in ds),\qquad N_0=\delta_0,\quad N_k=-\frac{1}{\rho_k}\P(R_T=k,\ 2X_T\in\cdot)\quad(k\ge1),
+\]
+\[
+F_i=\int_0^\infty\ee^{-3t}\,\E_i\int\delta_{V_t+\ee^{-t}y}\,N_{U_t}(dy)\,dt,\qquad V_t=\int_0^t\ee^{-u}(1+2U_u)\,du .
+\]
+
+\begin{lemma}\label{lem:system}
+$h'=2F_0$ on $(0,\infty)$, and
+\begin{equation}\label{eq:system}
+(\mathcal Dg)_i=2\,\ind_{i=1}\delta_0,\qquad(\mathcal QF)_0=\delta_0,\qquad(\mathcal QF)_i=-\frac{i}{2i-1}\,g_i\quad(i\ge1).
+\end{equation}
+The measures $g_i$ and $F_i$ have densities with $0\le g_i\le1$ and $|F_i|\le1$, continuously differentiable on $(0,1)$, with $g_i(0+)=\ind_{i=1}$ and $F_i(0+)=\ind_{i=0}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:goeq} and \eqref{eq:h}, $h(s)$ is the integral over $t>0$ of $2\ee^{-3t}$ times the difference of the two probabilities. Reverse each path of $U$ ending at $0$: by detailed balance a path from $k$ to $0$ has the probability of its reverse from $0$ to $k$ divided by $\rho_k$, and $r+2\delta A_t$ becomes $V_t$ of the reversed path. This gives $h(s)=2F_0([0,s))$. Splitting the integral defining $F_i$ at a small time $\epsilon$, the first part is $\epsilon N_i+o(\epsilon)$ and the second is $\ee^{-3\epsilon}\E_i$ of $F_{U_\epsilon}$ moved by $s\mapsto V_\epsilon+\ee^{-\epsilon}s$; two or more jumps have probability $O_i(\epsilon^2)$. The terms of order $\epsilon$ give $(\mathcal QF)_i=N_i$, and $N_i=-\frac{i}{2i-1}g_i$ since $\pi_i/\rho_i=2i/(2i-1)$. Similarly, reversing the paths of $R$ from $1$,
+\[
+g_i=2\int_0^\infty\ee^{-t}\,\E_i\bigl[\ind_{R_t=1}\,\delta_{\int_0^t2\ee^{-u}R_u\,du}\bigr]dt ,
+\]
+and splitting at small times gives the first equation. Since the point $\int_0^t2\ee^{-u}R_u\,du$ increases at speed $2\ee^{-t}$ while $R_t=1$, $g_i$ has a density at most one. In the same way the part of $F_i$ coming from $N_0$ has density at most one, and the part coming from $N_k$, $k\ge1$, has density at most $\int_0^\infty\ee^{-2t}dt$ in absolute value. Then \eqref{eq:system} gives the regularity, and the jumps of the flux at $0$ give the values at $0+$.
+\end{proof}
+
+\begin{lemma}\label{lem:comp}
+If $(\mathcal A f)_i\ge0$ for all $i$ then $f_i\ge0$ for all $i$. The same holds restricted to $[0,b)$ for $b\le\inf_iv_i$. If in addition $(\mathcal Af)_i$ dominates a positive constant on an open interval in $(0,\infty)$, then $f_i$ is bounded below by a positive constant on compact subintervals of it.
+\end{lemma}
+
+\begin{proof}
+Let $I$\phantomsection\label{d:Zt} be the walk with generator $J'$ from $i$, $Z_t=\int_0^t\ee^{-u}v_{I_u}du$, and $\sigma$ the minimum of a time $T'$ and the hitting time of level $M$. For a smooth $\psi\ge0$ with compact support,
+\[
+f_i(\psi)=\E\bigl[\ee^{-d\sigma}f_{I_\sigma}(\psi(Z_\sigma+\ee^{-\sigma}\cdot))\bigr]+\E\int_0^\sigma\ee^{-dt}(\mathcal Af)_{I_t}\bigl(\psi(Z_t+\ee^{-t}\cdot)\bigr)dt ,
+\]
+as follows by differentiating between jumps and conditioning on the next jump. Let $M$ and then $T'$ grow; the first term vanishes. If $\psi$ is supported below $b\le\inf v_i$, then $Z_t+\ee^{-t}s\ge b$ when $s\ge b$, so only $f$ on $[0,b)$ enters. For the last statement keep only paths without jumps for a short time.
+\end{proof}
+
+We now give explicit bounds. All functions below vanish on $(-\infty,0)$. Let\phantomsection\label{d:GW} $A=(1-s/2)^2(1+2s^2/5)$ and
+\[
+G_i=\begin{cases}A\,\bigl(\frac{s}{1+s}\bigr)^{i-1}&0<s<1,\\[2pt] \dfrac{3(3i-1)}{40(s+3/8)^3}\Bigl(\dfrac{s}{s+1/2}\Bigr)^{2(i-1)}&s>1,\end{cases}\qquad i\ge1 .
+\]
+Let $u=14/25$, $\mathsf m=3/250$,
+\[
+W_0=\begin{cases}(1-s)^3+\mathsf m&0<s<u,\\(1-s)_+^3\bigl(1+\mathsf m/(1-u)^3\bigr)&s>u,\end{cases}
+\]
+\[
+W_1=\ind_{0<s<u}\,P(s),
+\]
+\[
+P(s)=\frac{1+344s-1190s^2+1174s^3-209s^4-184s^5}{1000},
+\]
+\[
+W_i=\frac{2i-1}{120(s+1/2)^3}\Bigl(\frac{s}{s+9/10}\Bigr)^{i-1}\quad(i\ge2).
+\]
+
+\begin{lemma}\label{lem:cert}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $g_i\ge G_i$ for all $i\ge1$.
+\item On the intervals where the functions are smooth, $(\mathcal QW)_0\ge0$ and $(\mathcal QW)_i+\frac{i}{2i-1}G_i>0$ for $i\ge1$.
+\item $F_i\le W_i$ for all $i\ge0$, and $W_1-F_1$ is bounded below by a positive constant on every compact subinterval of $(u,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma \ref{lem:comp} it suffices that $\mathcal D(g-G)\ge0$. At $0$ the flux of $G$ is $2\,\ind_{i=1}\delta_0$. At $1$ the jump of $G_i$ is downward: this amounts to $(3/40)(3i-1)(8/9)^{i-1}<(7/20)(11/8)^3$, and $\max_i(3i-1)(8/9)^{i-1}/2<51/10$. On $(0,1)$, $(\mathcal DG)_i/G_i=(2i-s)A'/A+2i/(1+s)\le0$, because $-A'/A\ge2/((2-s)(1+s))$, the difference of the two sides being $2s(4s^2-2s+1)$ over a positive denominator. On $(1,\infty)$ the inequality $\mathcal DG\le0$ is one of the polynomial certificates below. The masses of $G_i$ are uniformly bounded, since $iz^{i-1}\le1/(1-z)$.
+
+(b) At state $0$, $(\mathcal QW)_0=(1-s)W_0'+3W_0-W_1$, which is $3\mathsf m-P\ge0$ on $(0,u)$ and $0$ on $(u,\infty)$. For $i\ge3$, and for $i=2$ on $(u,\infty)$ (where the actual $W_1=0$ is below the general formula evaluated at $i=1$), $(\mathcal QW)_i/W_i>0$ with all neighbours given by the general formula. For $i=1,2$ on $(0,u)$ one checks (b) with the actual neighbours. For $i=1$ on $(u,1)$, (b) reads $A-2W_0-6W_2>0$, and for $s>1$ it reads $G_1>6W_2$, which holds because $6W_2=\frac{3}{20}\,\frac{s}{(s+9/10)(s+1/2)^3}$ and $G_1=\frac{3}{20}(s+3/8)^{-3}$.
+
+The polynomial inequalities are certified as follows. After multiplying by the positive denominators, a variable ranging over $[l,h]$ is replaced by $(l+hx)/(1+x)$ and the result is multiplied by $(1+x)^{\deg}$, and a variable ranging over $[l,\infty)$ is replaced by $l+x$; all coefficients of the resulting polynomial in the new variables are then nonnegative and the constant term is positive. The cases are: $-(\mathcal DG)_i$ on $s>1$, for $i=1$ and for $i\ge2$; $(\mathcal QW)_2/W_2$ (general formula) on $s\in[0,1]$ and $[1,\infty)$; $(\mathcal QW)_i/W_i$, $i\ge3$, on $s\in[0,1]$ and, for $s\ge1$, after setting $i=3+ys$, on $y\in[0,2]$ and $[2,\infty)$; on each quarter of $[0,u]$, the three quantities $3\mathsf m-P$ and the left sides of (b) at $i=1,2$; and $A-2W_0-6W_2$ on $[u,1]$. All coefficients are computed in exact rational arithmetic; the script is \texttt{verify.py}.
+
+(c) By Lemma \ref{lem:comp} it suffices that $\mathcal Q(W-F)\ge0$. At $0$ the flux of $W$ dominates that of $F$, since $W_0(0+)=1+\mathsf m$, $W_1(0+)=P(0)>0$ and $W_i(0+)=0$ for $i\ge2$. At $u$, $W_0$ is continuous and $W_1$ jumps upward since $P(u)<0$. On the open intervals, \eqref{eq:system}, (a) and (b) give $(\mathcal Q(W-F))_i=(\mathcal QW)_i+\frac{i}{2i-1}g_i\ge0$, and the masses of $W_i$ are uniformly bounded. At $i=1$ the left side is at least $(\mathcal QW)_1+G_1$, which by \textup{(b)} and its proof is positive on $(u,1)$ and on $(1,\infty)$, with positive limits from both sides at $1$. It therefore dominates a positive constant on every compact subinterval of $(u,\infty)$, and the last assertion follows from Lemma \ref{lem:comp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:peak} for the GOE, without the bounds on $s_*$]
+On $(0,u)$ the functions\phantomsection\label{d:Yi} $Y_0=(1-s)^3-s/9$, $Y_i=-s/3$ satisfy $(\mathcal QY)_0=-(1-s)/9$ and $(\mathcal QY)_i\le-(2i+1+s)/3\le-1$ for $i\ge1$, and $Y_i(0)=F_i(0+)$. Since $g_i\le1$, \eqref{eq:system} gives $\mathcal Q(F-Y)\ge0$ on $[0,u)$, so $F\ge Y$ there by Lemma \ref{lem:comp}. Hence on $(0,u)$, $F_0\ge(1-u)^3-u/9>\mathsf m$, while $F_1\le W_1=P\le3\mathsf m$; so $(1-s)F_0'=F_1-3F_0<0$. On $(u,1)$, $F_1\le W_1=0$, and therefore
+\[
+\frac{d}{ds}\frac{F_0}{(1-s)^3}=\frac{F_1}{(1-s)^4}\le0 ,
+\]
+with $F_1$ bounded above by a negative constant near $1$ by Lemma \ref{lem:cert}\textup{(c)}. So $F_0/(1-s)^3$ decreases to $-\infty$: there is exactly one zero $b\in(u,1)$ of $F_0$, and $F_0'=(F_1-3F_0)/(1-s)<0$ on $(0,b)$. For $s>1$, boundedness of $F$ and the equation at state $0$ give
+\[
+F_0(s)=(s-1)^3\int_s^\infty F_1(w)\,(w-1)^{-4}\,dw ,
+\]
+and $F_1<W_1=0$ there by Lemma \ref{lem:cert}\textup{(c)}, so $F_0<0$. Also $F_0\le W_0$ and $W_0=0$ at $s=1$. Hence $h'=2F_0$ satisfies the hypotheses of Lemma \ref{lem:energy}.
+\end{proof}
+
+\section{Bounds on the peak times}\label{sec:encl}
+
+\subsection*{The GUE} Divide $C'(s)$ by $4c$ and integrate over $x=|E|/2\in(0,1)$, $a=\sqrt{1-x^2}$. The positive term is $\int_0^12(a-s)_+^2dx$. In the negative term of \eqref{eq:guehL} keep first only the event that the first jump of $J$ is downward; then $w=\ee^\tau$\phantomsection\label{d:Dw} has the density $w^{-4}$ on $w>1$ (the total rate at $1$ being $3$) and $A=w-1$. With $z=(s/a-1)/\delta$ and $D(w)=\max(1,w)^{-3}$ the subtracted integrand on $(x,\delta)\in(0,1)^2$ is
+\[
+\frac{a^2\delta}{3}\Bigl[D\Bigl(\frac{z+1}2\Bigr)-\max\Bigl\{\delta^3,\,D\Bigl(\frac{z+3}2\Bigr)\Bigr\}\Bigr]_+ ,
+\]
+and the discarded part is at most $\frac13(\E\,\ee^{-2\tau}-\frac15)<0.016$, since $\int a^2dx=2/3$ and $\int_0^{\ee^{-\tau}}\delta\,d\delta=\ee^{-2\tau}/2$; here $\E\,\ee^{-2\tau}<0.248$ by the recursion \eqref{eq:Rk} with $2$ in place of $3$. Enclose this double integral on a grid of $512\times512$ cells, using monotonicity on each cell and integer arithmetic with denominator $M=512\cdot10^6$ and outward rounding. The result is
+\[
+C'(0.71)/(4c)>0.0055,\qquad C'(0.76)/(4c)<-0.0055 .
+\]
+
+\subsection*{The GOE} Below time $1$ expand the two systems \eqref{eq:system} at $0$ in the variable $z=s/(1+s)$, in which they read
+\[
+\bigl[v_i-(2v_i+1)z+(v_i+1)z^2\bigr]\partial_zf_i=(J'f)_i-(d-1)f_i+N_i,
+\]
+where $N_i$ is the source away from $0$, and compute the coefficients recursively from the values at $0+$; only indices up to $j+1$ enter at degree $j$. Truncating at degree $48$, with coefficients $c_{ij}$\phantomsection\label{d:cij}, the residual on $[0,1]$ is at most $49v_i|c_{i,49}|2^{-48}+48(v_i+1)|c_{i,48}|2^{-49}$, which is below $10^{-8}$ for $g$ and below $0.00018$ for $F$ computed with the truncated $g$, uniformly in $i$. By Lemma \ref{lem:comp} the error of $g_i$ is then at most $10^{-8}s$ and that of $F_i$ at most $10^{-4}$. Let $\mathsf p$\phantomsection\label{d:sfp} be the truncated polynomial for $F_0$. Left sums with step $1/131072$ of $\mathsf p(w/(1+w))$ over $0<w<1$, with the errors added, bound $\int_0^1F_0$ from above; since $h'=2F_0$, $\int_0^\infty F_0=h(\infty)/2=2L/3$, and $F_0\le0$ beyond $1$, this gives $\int_1^\infty|F_0|<0.021$. Finally
+\[
+\frac{C'(s)}{8c}=\int_0^1a^2F_0(s/a)\,dx .
+\]
+Integrate $a^2\mathsf p(s/(a+s))$ over $0<x<\sqrt{1-s^2}$ by left sums with the same step, square roots and values of $\mathsf p$ rounded down to multiples of $10^{-14}$; the error is at most $10^{-4}+30/131072+10^{-10}$. The sums lie in $(0.00788,0.00790)$ for $s=0.68$ and in $(-0.00054,-0.00052)$ for $s=0.75$, and the remaining part of the integral lies in $[-0.021\,s^4/\sqrt{1-s^2},\,0]$ by the substitution of Lemma \ref{lem:energy}. This gives $C'(0.68)>0>C'(0.75)$ and completes the proof of Theorem \ref{thm:peak}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[leftmargin=*]
+\item For the uniform state, does $C'$ change sign exactly once, for either ensemble? Theorem \ref{thm:shape} gives a maximum above $L=1/2$. The uniqueness argument for a Haar start does not apply, because it rests on the independence of the coefficients in the circular recursion, which fails for equal marks.
+\item Is there an explicit description of $q_r$ for equal marks, for instance by a Markov process, comparable to \eqref{eq:gueq}? Formula \eqref{eq:q} expresses $q_r$ through the projection $P_r$, and without independent recursion coefficients we have no recursion that computes $D_r$ and $B_r$. Such a description would evaluate the limit asked for in \cite{Shm}.
+\item Is the single peak property true for every $\beta>0$ and gamma marks of shape $\beta/2$? The recursions of Section \ref{sec:split} and the block limits of Lemma \ref{lem:blocks} hold for all $\beta$. What is missing is a solution of the backward block: for $\beta=2$ it comes from the explicit law in \cite{LQVV} and for $\beta=1$ from the identity \eqref{eq:Bgoe}, and we have neither for other $\beta$.
+\item At what rate does $C(s)$ approach $L$? The proofs of the single peak use only the sign of $h'$ beyond one point. A rate needs tail estimates for the area functionals of the walks on the events where they are absorbed or return to $0$, which we have not obtained.
+\item Find the rate of convergence of $K_N(Ns)/N$ to $C(s)$ and the size of its fluctuations. The identification of the projections in Section \ref{sec:ident} uses tail triviality and a limit argument, which give no rate.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{verify.py}, which checks the certificates of Lemma \ref{lem:cert} and computes the enclosures of Sections \ref{sec:gue}--\ref{sec:encl}, and the scripts which produced Figure \ref{fig:curves}, accompany the source of this paper at \url{https://github.com/yspennstate/spread-complexity-gaussian-random-matrices}. No external datasets are used. The results are part of the Math Brain program (\url{https://github.com/yspennstate/math-brain-public}); its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}). Multiple AI agents connected to Math Brain, among them Codex (OpenAI) and Claude (Anthropic), carried out the work under the author's direction.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The author's research was also supported by Google Cloud through its education credits program (credit 530550103). The computer calculations of this paper were carried out on Amazon Web Services.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Codex agents (OpenAI) derived the proofs and ran the first computations. Claude agents (Anthropic) checked the proofs, the cited statements and the polynomial certificates, ran further computations, drew the figure and wrote the text. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{AS} T. Assiotis and K. Suzuki, \emph{Sine$_\beta$ is tail trivial}, arXiv:2610.10849.
+\bibitem{BCMW} V. Balasubramanian, P. Caputa, J. Mag\'an and Q. Wu, \emph{Quantum chaos and the complexity of spread of states}, Phys. Rev. D \textbf{106} (2022), 046007; arXiv:2202.06957.
+\bibitem{BMWtri} V. Balasubramanian, J. M. Mag\'an and Q. Wu, \emph{Tridiagonalizing random matrices}, Phys. Rev. D \textbf{107} (2023), 126001; arXiv:2208.08452.
+\bibitem{BMWlate} V. Balasubramanian, J. M. Mag\'an and Q. Wu, \emph{Quantum chaos, integrability, and late times in the Krylov basis}, arXiv:2312.03848.
+\bibitem{BDM} P. Basu, S. Das and B. Madlala, \emph{Analytic spread complexity from level statistics: from chaos to integrability}, arXiv:2608.07412.
+\bibitem{BNR} P. Bourgade, A. Nikeghbali and A. Rouault, \emph{Circular Jacobi ensembles and deformed Verblunsky coefficients}, arXiv:0804.4512.
+\bibitem{CFJKP} H. A. Camargo, Y. Fu, V. Jahnke, K.-Y. Kim and K. Pal, \emph{Higher-order Krylov state complexity in random matrix quenches}, arXiv:2412.16472.
+\bibitem{DE} I. Dumitriu and A. Edelman, \emph{Matrix models for beta ensembles}, J. Math. Phys. \textbf{43} (2002), 5830--5847.
+\bibitem{EH} J. Erdmenger, K.-B. Huh, H.-S. Jeong and J. F. Pedraza, \emph{Unfolded Krylov complexity: universal chaotic dynamics without false positives}, arXiv:2609.02228.
+\bibitem{EJX} J. Erdmenger, S.-K. Jian and Z.-Y. Xian, \emph{Universal chaotic dynamics from Krylov space}, J. High Energy Phys. \textbf{2023} (2023), no.~8, 176; arXiv:2303.12151.
+\bibitem{Gho} S. Ghosh, \emph{Determinantal processes and completeness of random exponentials: the critical case}, Probab. Theory Related Fields \textbf{163} (2015), 643--665; arXiv:1211.2435.
+\bibitem{KN} R. Killip and I. Nenciu, \emph{Matrix models for circular ensembles}, Int. Math. Res. Not. \textbf{2004} (2004), no.~50, 2665--2701; arXiv:math/0410034.
+\bibitem{LQVV} Y. Li, Y. Qu, B. Valk\'o and B. Vir\'ag, \emph{Analyticity of Sine$_\beta$ pair correlations}, arXiv:2611.26344.
+\bibitem{Mehta} M. L. Mehta, \emph{Random matrices}, third edition, Elsevier/Academic Press, Amsterdam, 2004.
+\bibitem{QV} Y. Qu and B. Valk\'o, \emph{On the pair correlation function of the Sine$_\beta$ process}, arXiv:2509.15446.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{Shm} Y. Shmalo, \emph{When spread complexity equals spectral complexity}, 2026. \url{https://doi.org/10.5281/zenodo.25606774}.
+\bibitem{VV} B. Valk\'o and B. Vir\'ag, \emph{Continuum limits of random matrices and the Brownian carousel}, Invent. Math. \textbf{177} (2009), 463--508; arXiv:0712.2000.
+\end{thebibliography}
+
+\makeatletter\enddoc@text\let\enddoc@text\relax\makeatother
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small
+\renewcommand{\arraystretch}{1.45}
+\setlength{\pdflinkmargin}{0pt}
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\textit{Symbol} & \textit{Meaning} & \textit{Section} & \textit{Defined at}\\ \hline
+\endhead
+$H_N$, $\lambda_i$, $\beta$ & Gaussian $\beta$-ensemble matrix, its eigenvalues, the parameter of the ensemble & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \hyperref[d:H]{p.~\pageref*{d:H}}\\
+$N$ & dimension of the matrix & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \hyperref[d:H]{p.~\pageref*{d:H}}\\
+$m_1,\dots,m_N$ (or $m_i$), $\alpha$ & marks on the eigenvalues; shape and rate of their gamma law & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \hyperref[d:m]{p.~\pageref*{d:m}}\\
+$u_0$, $u_j$ & starting vector and Krylov basis & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \hyperref[d:u]{p.~\pageref*{d:u}}\\
+$K_N(t)$ & spread complexity at time $t$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \eqref{eq:K}, p.~\pageref{eq:K}\\
+$E$, $a=a(E)$, $c$ & spectral energy, local bandwidth factor, density constant $1/\pi$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \eqref{eq:a}, p.~\pageref{eq:a}\\
+$s$ & time on the scale $t=Ns$; frequency variable of $h$ and $q_r$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \eqref{eq:C}, p.~\pageref{eq:C}\\
+$h$, $h'$, $C(s)$ & local profile and limit curve; $h'$ and $C'$ are their derivatives & \S\ref{sec:intro}, p.~\pageref{sec:intro} & \eqref{eq:C}, p.~\pageref{eq:C}\\
+$L$ & plateau, the limit of $C(s)$ as $s\to\infty$ & \S\ref{sec:intro}, p.~\pageref{sec:intro} & Theorem \ref{thm:shape}, p.~\pageref{thm:shape}\\
+$s_*$ & the unique peak time for a Haar start & \S\ref{sec:intro}, p.~\pageref{sec:intro} & Theorem \ref{thm:peak}, p.~\pageref{thm:peak}\\
+$\Xi$, $y$, $m_y$ & $\mathrm{Sine}_\beta$ process of intensity $c$, its points and their marks & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \hyperref[d:Xi]{p.~\pageref*{d:Xi}}\\
+$f$, $\hat f$, $v_f$ & test function and its Fourier transform; the vector $(\sqrt{m_y}f(y))_y$ & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \hyperref[d:vf]{p.~\pageref*{d:vf}}\\
+$r$, $P_r$ & bandwidth and the projection on band-limited vectors & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \hyperref[d:Pr]{p.~\pageref*{d:Pr}}\\
+$\mathcal B_r$, $\Pi_r$ & functions with Fourier transform supported in $[-r,r]$ and the projection on them & \S\ref{sec:trace}, p.~\pageref{sec:trace} & \hyperref[d:Bsp]{p.~\pageref*{d:Bsp}}\\
+$T$ (operator) & closure of the map taking $f$ to $v_f$, on $\mathcal B_r$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & \hyperref[d:Top]{p.~\pageref*{d:Top}}\\
+$U$ (isometry), $e_y$ & partial isometry in the polar decomposition of $T$, later of $T_1$; unit vector at the point $y$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & \hyperref[d:Uop]{p.~\pageref*{d:Uop}}\\
+$M(i,j)$ & mean mass on $[j,j+1]$ of the vectors $U^*e_y$ with $y\in[i,i+1)$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & \hyperref[d:Mij]{p.~\pageref*{d:Mij}}\\
+$T_1$, $Q$ (projection) & evaluation operator on all of $\mathcal B_1$; projection on the functions vanishing on $\Xi$ & \S\ref{sec:trace}, p.~\pageref{sec:trace} & \hyperref[d:Tone]{p.~\pageref*{d:Tone}}\\
+$D_r$, $B_r$ & diagonal and off diagonal parts of $P_r$ per unit length & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \eqref{eq:DB}, p.~\pageref{eq:DB}\\
+$q_r(s)$ & part of a wave of frequency $s$ not captured by $P_r$ & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \eqref{eq:q}, p.~\pageref{eq:q}\\
+$p(u)$ & unmarked two point density of $\Xi$ (not the Laplace variable) & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \hyperref[d:p]{p.~\pageref*{d:p}}\\
+$\gamma$, $C_\beta$ & decay exponent and constant of $p(u)-c^2$ & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \hyperref[d:gamma]{p.~\pageref*{d:gamma}}\\
+$J$, $e_j$ & Jacobi (tridiagonal) model and its basis & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:J]{p.~\pageref*{d:J}}\\
+$p_i$ & squared first coordinates of eigenvectors of $J$ & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:pi]{p.~\pageref*{d:pi}}\\
+$X$, $V$ & position operator $\operatorname{diag}(j/N)$ and velocity $iN[J,X]$ & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:X]{p.~\pageref*{d:X}}\\
+$S$ (matrix) & upper triangular part of $J$ & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:Sup]{p.~\pageref*{d:Sup}}\\
+$d$ (function), $W$ (weight) & increasing profile and the weight $N^{kd(X)}$ in the proof of Lemma \ref{lem:speed} & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:dfun]{p.~\pageref*{d:dfun}}\\
+$x$ & fraction of the Krylov basis, $0<x<1$ & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \eqref{eq:T}, p.~\pageref{eq:T}\\
+$T$ & largest bandwidth reached after a fraction $x$ (in \S\ref{sec:goe}, p.~\pageref{sec:goe}, an exponential variable) & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \eqref{eq:T}, p.~\pageref{eq:T}\\
+$P_{N,x}$ & projection on the first $\lceil Nx\rceil$ Krylov vectors & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:PNx]{p.~\pageref*{d:PNx}}\\
+$y_i$ & local coordinates $aN(\lambda_i-E)$ & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:yi]{p.~\pageref*{d:yi}}\\
+$A$ (operator) & local limit of $P_{N,x}$ & \S\ref{sec:ident}, p.~\pageref{sec:ident} & \hyperref[d:A0]{p.~\pageref*{d:A0}}\\
+$F$, $Z_N(E)$, $I_N$, $A_R$ & bounded test function, rescaled marked configuration, its local average over $E$, average over translations & \S\ref{sec:ident}, p.~\pageref{sec:ident} & \hyperref[d:IN]{p.~\pageref*{d:IN}}\\
+$g$, $w_i(s)$, $F_{N,x}(s)$ & weight function of the energy, evolved weighted vector and its mean squared distance from the Krylov vectors & \S\ref{sec:time}, p.~\pageref{sec:time} & \hyperref[d:wi]{p.~\pageref*{d:wi}}\\
+$C_g$ & limit curve with the energy weight $g$ & \S\ref{sec:time}, p.~\pageref{sec:time} & \hyperref[d:Cg]{p.~\pageref*{d:Cg}}\\
+$H$, $B$ & limit of $h$ at infinity and the integrated off diagonal measure & \S\ref{sec:plateau}, p.~\pageref{sec:plateau} & \hyperref[d:Hh]{p.~\pageref*{d:Hh}}\\
+$b(v)$ & the average $\int a^4B(av)\,dE$ whose transform is $L-C$ & \S\ref{sec:plateau}, p.~\pageref{sec:plateau} & \hyperref[d:bv]{p.~\pageref*{d:bv}}\\
+$\langle\cdot,\cdot\rangle_*$, $k_I$, $A_I$ & inner product of stationary kernels, transform of an interval, its kernel & \S\ref{sec:ramp}, p.~\pageref{sec:ramp} & \hyperref[d:star]{p.~\pageref*{d:star}}\\
+$d$ (small) & small parameter; bandwidths are written $r=db$ & \S\ref{sec:ramp}, p.~\pageref{sec:ramp} & \hyperref[d:dr]{p.~\pageref*{d:dr}}\\
+$n$, $\theta_1,\dots,\theta_n$, $x=n\theta/2$, $m_x$ & size of the circular ensemble, its angles, rescaled points and marks & \S\ref{sec:circle}, p.~\pageref{sec:circle} & \hyperref[d:circ]{p.~\pageref*{d:circ}}\\
+$P_{n,r}$ & projection on trigonometric vectors of degree at most $\lfloor nr/2\rfloor$ & \S\ref{sec:circle}, p.~\pageref{sec:circle} & \hyperref[d:Pnr]{p.~\pageref*{d:Pnr}}\\
+$\omega$ & spectral measure on the circle, with masses $m_x/\sum m$ at $z=\ee^{i\theta}$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:om]{p.~\pageref*{d:om}}\\
+$d$ (degree) & largest frequency kept at bandwidth $r$, the even integer $2\lfloor nr/2\rfloor$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:d]{p.~\pageref*{d:d}}\\
+$Q_l$ & mean squared distance of $z^{-l}$ from polynomials of degree at most $d$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:Ql]{p.~\pageref*{d:Ql}}\\
+$\xi$ & the value $\ee^{-p/n}$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:xi]{p.~\pageref*{d:xi}}\\
+$p$ & Laplace variable & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:xi]{p.~\pageref*{d:xi}}\\
+$\varphi_j$, $\varphi_j^*$, $b_j$ & orthonormal polynomials, their reversals, and the quotient $z\varphi_j/\varphi_j^*$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:bf]{p.~\pageref*{d:bf}}\\
+$\alpha_j$, $\rho_j$, $f_j$ & Verblunsky coefficients, $\sqrt{1-|\alpha_j|^2}$, Schur iterates & \S\ref{sec:split}, p.~\pageref{sec:split} & \eqref{eq:rec}, p.~\pageref{eq:rec}\\
+$a_{n,k}$, $b_{n,k}$ & moments of the forward and backward blocks & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:ank]{p.~\pageref*{d:ank}}\\
+$K_d(z,w)$ & Christoffel--Darboux kernel of $\omega$ & \S\ref{sec:split}, p.~\pageref{sec:split} & \hyperref[d:Kd]{p.~\pageref*{d:Kd}}\\
+$\mathcal L$ & generator of the walk with rates $(k+1)^2$ and $k^2$ & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \hyperref[d:Lc]{p.~\pageref*{d:Lc}}\\
+$\kappa$ & speed factor $2/\beta$ of the two walks & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \hyperref[d:kap]{p.~\pageref*{d:kap}}\\
+$t$, $\delta$ & $-\log(1-r)$ and $1-r$ & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \hyperref[d:delta]{p.~\pageref*{d:delta}}\\
+$v$ & rescaled Laplace variable $p\,\ee^{-t}=p\delta$ & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \hyperref[d:v]{p.~\pageref*{d:v}}\\
+$a_k(t)$ & limit of the forward block & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \eqref{eq:ak}, p.~\pageref{eq:ak}\\
+$B_k(v)$, $S$ & limit of the backward block and the walk that represents it & \S\ref{sec:blocks}, p.~\pageref{sec:blocks} & \hyperref[d:Bk]{p.~\pageref*{d:Bk}}\\
+$J_u$, $\tau$ & GUE walk from $1$ and its absorption time at $0$ & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:Ju]{p.~\pageref*{d:Ju}}\\
+$A$ (area) & weighted area $\int_0^\tau\ee^uJ_u\,du$ of the walk & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:Area]{p.~\pageref*{d:Area}}\\
+$I_\delta$ & the interval $[1-\delta+2\delta A,\,1+\delta+2\delta A]$ & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \eqref{eq:guehL}, p.~\pageref{eq:guehL}\\
+$H_k(y)$, $Y$ & the functions $y^k(1+y)^{-k-1}$ and $y(y+1)$ & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:Hk]{p.~\pageref*{d:Hk}}, \hyperref[d:Y]{p.~\pageref*{d:Y}}\\
+$L_j$, $M_j$ & Laguerre polynomials and the transforms of the forward block against them & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:Lj]{p.~\pageref*{d:Lj}}\\
+$R_k$ & $\E_k\ee^{-3\tau_{k-1}}$ for the GUE walk & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \eqref{eq:Rk}, p.~\pageref{eq:Rk}\\
+$N(s)$ & the subtracted integral in $h'$ for the GUE & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:Ns]{p.~\pageref*{d:Ns}}\\
+$b$ (zero) & the point where $h'$ changes sign & \S\ref{sec:gue}, p.~\pageref{sec:gue} & \hyperref[d:zb]{p.~\pageref*{d:zb}}\\
+$U$, $R$ & the two walks of the GOE & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:UR]{p.~\pageref*{d:UR}}\\
+$Q$, $D$, $\tilde D$ & generators of $U$ and $R$; the formula of $D$ extended to $k=0$ & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:UR]{p.~\pageref*{d:UR}}, \hyperref[d:tD]{p.~\pageref*{d:tD}}\\
+$X_T$, $X_u$, $A_t$ & discounted areas of $R$ up to times $T$ and $u$ and area of $U$ & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:UR]{p.~\pageref*{d:UR}}, \hyperref[d:Xu]{p.~\pageref*{d:Xu}}\\
+$\pi_k$ & reversible weights of $R$ & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:pik]{p.~\pageref*{d:pik}}\\
+$G_k$, $Z_k$ & law $\pi_k/(2k)$ of $R_T$; auxiliary recursion for the plateau & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:Gk]{p.~\pageref*{d:Gk}}, \hyperref[d:Zk]{p.~\pageref*{d:Zk}}\\
+$r_k$, $\tau_{k-1}$ & $\E_k\ee^{-3\tau_{k-1}}$ for $U$; hitting time of $k-1$ & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:rk]{p.~\pageref*{d:rk}}\\
+$T_j^k$, $N_j^k$, $F_j$ & Laguerre transforms and the operator of \eqref{eq:intertwine} & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \eqref{eq:intertwine}, p.~\pageref{eq:intertwine}, \hyperref[d:TN]{p.~\pageref*{d:TN}}, \hyperref[d:Fj]{p.~\pageref*{d:Fj}}\\
+$M_k(t)$ & Laguerre transforms of the forward block, $\beta=1$ & \S\ref{sec:goe}, p.~\pageref{sec:goe} & \hyperref[d:Mk]{p.~\pageref*{d:Mk}}\\
+$\mathcal A(J',v,d)$, $\mathcal D$, $\mathcal Q$ & transport operators of the walks $R$ and $U$ & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:DQ]{p.~\pageref*{d:DQ}}, \hyperref[d:AJ]{p.~\pageref*{d:AJ}}\\
+$\rho_k$ (GOE) & reversible weights of $U$ & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:DQ]{p.~\pageref*{d:DQ}}\\
+$g_i$, $N_k$, $F_i$, $V_t$ & measures solving the transport system, their sources and speed integral & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:Fg]{p.~\pageref*{d:Fg}}\\
+$d$ (discount) & discount rate in the operator $\mathcal A(J',v,d)$ & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:DQ]{p.~\pageref*{d:DQ}}, \hyperref[d:AJ]{p.~\pageref*{d:AJ}}\\
+$I$, $I_t$, $Z_t$, $\sigma$ & walk with generator $J'$, its discounted speed integral, stopping time & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:Zt]{p.~\pageref*{d:Zt}}\\
+$A$ (polynomial), $G_i$, $W_i$, $u$, $\mathsf m$, $P$ & lower and upper comparison functions and their constants & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:GW]{p.~\pageref*{d:GW}}\\
+$Y_i$ & functions below $F_i$ on $(0,u)$ & \S\ref{sec:goepeak}, p.~\pageref{sec:goepeak} & \hyperref[d:Yi]{p.~\pageref*{d:Yi}}\\
+$w$, $D(w)$ & $\ee^\tau$ after a downward first jump; $\max(1,w)^{-3}$ & \S\ref{sec:encl}, p.~\pageref{sec:encl} & \hyperref[d:Dw]{p.~\pageref*{d:Dw}}\\
+$c_{ij}$ & Taylor coefficients in $z=s/(1+s)$ & \S\ref{sec:encl}, p.~\pageref{sec:encl} & \hyperref[d:cij]{p.~\pageref*{d:cij}}\\
+$\mathsf p$ & truncated Taylor polynomial of $F_0$ & \S\ref{sec:encl}, p.~\pageref{sec:encl} & \hyperref[d:sfp]{p.~\pageref*{d:sfp}}\\
+$\R$, $\mathbb Z$, $\pi$, $\ee$, $\E$, $\P$, $\ind$, $L^2$, $O$, $o$ & real numbers, integers, circle constant, base of the exponential, expectation and probability (a subscript gives the starting state), indicator, square integrable functions, order symbols (a subscript lists what the constant depends on) & \S\ref{sec:formula}, p.~\pageref{sec:formula} & \eqref{eq:DB}, p.~\pageref{eq:DB}\\
+$\operatorname{Re}$, $\operatorname{Im}$, $\operatorname{supp}$, $\operatorname{tr}$, $\mathrm{rank}$, $\operatorname{span}$, $\mathrm{proj}$, $\operatorname{diag}$, $\operatorname{Var}$, $\bar z$, $\chi_k$ & real and imaginary part, support, trace, rank, linear span, orthogonal projection, diagonal matrix, variance, complex conjugate, chi variable with $k$ degrees of freedom & \S\ref{sec:speed}, p.~\pageref{sec:speed} & \hyperref[d:J]{p.~\pageref*{d:J}}\\
+\end{longtable}
+\clearpage
+\endgroup
+\end{document}
